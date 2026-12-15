@@ -65,7 +65,7 @@ Avalonia 应用的轻量基础设施层：模块化架构、依赖注入、View/
 - 仓库: https://github.com/0use-TE/Crystal.Avalonia
 - 文档: https://0use.net/Crystal.Avalonia/
 - 标签: Avalonia, C#, NuGet, MIT
-- GitHub Stars: 38
+- GitHub Stars: 39
 
 ### GOZA.Dock
 Avalonia 轻量停靠布局库，通过 Grid + DockRegion + DockSplitter 组合面板，支持桌面与 WebAssembly 演示。
@@ -92,7 +92,7 @@ GoldenLayout.js 的 Blazor 封装，在 Blazor 项目中实现可拖拽、IDE �
 Windows 便携工具：在禁止粘贴的网页或软件中，通过模拟键盘输入将剪贴板内容逐字打入目标窗口，支持自定义全局快捷键。
 - 仓库: https://github.com/0use-TE/OpenCopy
 - 标签: Windows, .NET, 工具, MIT
-- GitHub Stars: 6
+- GitHub Stars: 7
 
 ### GameCollections
 游戏合集与相关资源整理，持续更新中。

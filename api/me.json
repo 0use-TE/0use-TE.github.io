@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-03",
+  "updated": "2026-12-15",
   "format": "ouse-profile",
   "urls": {
     "markdown": "https://0use.net/api/me.md",
@@ -112,7 +112,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 38
+      "stars": 39
     },
     {
       "name": "GOZA.Dock",
@@ -173,7 +173,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 6
+      "stars": 7
     },
     {
       "name": "GameCollections",
