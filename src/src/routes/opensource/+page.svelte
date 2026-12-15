@@ -142,7 +142,7 @@
   {#if activeFilter === 'all' || activeFilter === 'essays'}
   <section class="essays-section" aria-labelledby="essays-heading">
     <h2 id="essays-heading" class="section-title">专题与随笔</h2>
-    <p class="section-description">用独立网页承载的个人故事、交互长文与生活笔记</p>
+    <p class="section-description">单独做成网页的几篇长文和笔记</p>
     <div class="essays-grid">
       {#each essays as essay}
         <article class="essay-card" class:deep-sea={essay.accent === 'deep-sea'} class:warm-skin={essay.accent === 'warm-skin'}>

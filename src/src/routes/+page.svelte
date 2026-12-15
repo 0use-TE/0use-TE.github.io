@@ -2,40 +2,57 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
   import { onMount } from 'svelte';
-  import SvgButton from '$lib/components/SvgButton.svelte';
-  import Card from '$lib/components/Card.svelte';
   import type { BlogPost } from '$lib/types';
-  import { BLOG_INDEX_URL } from '$lib/data/profile';
+  import {
+    BLOG_INDEX_URL,
+    essays,
+    featuredWorks,
+    identity,
+    pets,
+    projects,
+    techStack
+  } from '$lib/data/profile';
   import cachedPosts from '$lib/data/blog-index.json';
+  import githubStars from '$lib/data/github-stars.json';
 
   const initialPosts = cachedPosts as BlogPost[];
-
-  // 允许的路径
   const allowedPaths = ['/', '/blog', '/opensource', '/resume', '/code', '/api'];
+
+  const totalStars = Object.values(githubStars).reduce(
+    (sum, n) => sum + (typeof n === 'number' ? n : 0),
+    0
+  );
+
+  const highlightTech = techStack.flatMap((g) => g.items).slice(0, 10);
+
+  const featuredThumbs: Record<string, string> = {
+    '栖点 · Perch': '/images/products/perch.png',
+    '有宠相簿 · OusePet': '/images/products/ousepet.webp',
+    OusePocket: '/images/products/ousepocket.jpg',
+    KodoLauncher: '/images/products/kodo-home.jpg'
+  };
 
   onMount(() => {
     const path = $page.url.pathname;
-    // 如果路径不在允许列表中
     if (!allowedPaths.includes(path)) {
       const pathParts = path.split('/').filter(Boolean);
       if (pathParts.length === 1) {
-        // 单层路径（如 /v2），重定向到 /blog?b=xxx
-        const filter = pathParts[0];
-        goto(`/blog?b=${encodeURIComponent(filter)}`);
+        goto(`/blog?b=${encodeURIComponent(pathParts[0])}`);
       } else {
-        // 多层路径，重定向到 /blog
         goto('/blog');
       }
     }
+    loadPosts();
   });
 
   let searchText = $state('');
-  let filteredPosts = $state<BlogPost[]>(initialPosts.slice(0, 5));
   let allPosts = $state<BlogPost[]>(initialPosts);
+  let filteredPosts = $state<BlogPost[]>(initialPosts.slice(0, 5));
   let showResults = $state(false);
   let selectedPost = $state<BlogPost | null>(null);
 
-  // 加载博客索引
+  let recentPosts = $derived(allPosts.slice(0, 5));
+
   async function loadPosts() {
     try {
       const res = await fetch(BLOG_INDEX_URL);
@@ -53,42 +70,48 @@
     }
   }
 
-  // 搜索
   function handleSearch() {
     if (!searchText.trim()) {
       filteredPosts = allPosts.slice(0, 5);
       showResults = false;
       return;
     }
+    const q = searchText.toLowerCase();
     filteredPosts = allPosts
-      .filter(p => p.title.toLowerCase().includes(searchText.toLowerCase()) ||
-                  (p.category && p.category.toLowerCase().includes(searchText.toLowerCase())))
-      .slice(0, 5);
+      .filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          (p.category && p.category.toLowerCase().includes(q))
+      )
+      .slice(0, 6);
     selectedPost = filteredPosts[0] || null;
     showResults = true;
   }
 
-  // 选择文章
   function selectPost(post: BlogPost) {
     selectedPost = post;
     searchText = post.title;
     showResults = false;
-    openPost();
+    goto(`/blog/${post.path}`);
   }
 
-  // 打开文章
   function openPost() {
     if (selectedPost?.path) {
       goto(`/blog/${selectedPost.path}`);
+    } else if (searchText.trim()) {
+      goto(`/blog?b=${encodeURIComponent(searchText.trim())}`);
     }
   }
 
-  // 键盘导航
   function handleKeydown(e: KeyboardEvent) {
-    if (!showResults || filteredPosts.length === 0) return;
-
+    if (!showResults || filteredPosts.length === 0) {
+      if (e.key === 'Enter' && searchText.trim()) {
+        e.preventDefault();
+        openPost();
+      }
+      return;
+    }
     const currentIndex = selectedPost ? filteredPosts.indexOf(selectedPost) : -1;
-
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (currentIndex < filteredPosts.length - 1) {
@@ -102,225 +125,379 @@
     } else if (e.key === 'Enter' && selectedPost) {
       e.preventDefault();
       selectPost(selectedPost);
+    } else if (e.key === 'Escape') {
+      showResults = false;
     }
   }
 
-  // 延迟搜索
   let debounceTimer: ReturnType<typeof setTimeout>;
   function handleInput() {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(handleSearch, 100);
+    debounceTimer = setTimeout(handleSearch, 80);
   }
-
-  loadPosts();
 </script>
 
-<div class="home">
-  <!-- 标语 -->
-  <div class="slogan-container">
-    <div class="slogan-wrapper">
-      <h1 class="slogan">
-        <span class="slogan-primary">0</span>use
-      </h1>
-      <h1 class="slogan slogan-ext">
-        <span class="slogan-primary">Blog</span>
-      </h1>
+<svelte:head>
+  <title>Ouse · 从0到use</title>
+</svelte:head>
+
+<div class="dashboard">
+  <!-- Row 1: Identity Hero + Live Stats -->
+  <section class="bento-grid">
+    <!-- Hero / 个人状态卡片 -->
+    <div class="widget hero-widget span-8">
+      <div class="hero-top">
+        <img src="/images/Code.jpg" alt="Ouse" class="hero-avatar" />
+        <div class="hero-meta">
+          <div class="hero-title-row">
+            <h1><span class="accent">0</span>use</h1>
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              {identity.status}
+            </span>
+          </div>
+          <p class="hero-sub">
+            <span class="slogan-tag">{identity.slogan}</span>
+            · {identity.headline}
+          </p>
+        </div>
+      </div>
+
+      <!-- 搜索框 -->
+      <div class="search-wrap">
+        <div class="search-box">
+          <input
+            type="text"
+            bind:value={searchText}
+            oninput={handleInput}
+            onkeydown={handleKeydown}
+            placeholder="搜点什么..."
+            class="search-input"
+          />
+          <button type="button" class="search-btn" onclick={openPost}>前往</button>
+        </div>
+
+        {#if showResults && filteredPosts.length > 0}
+          <div class="search-results">
+            {#each filteredPosts as post}
+              <button
+                type="button"
+                class="result-item"
+                class:selected={selectedPost === post}
+                onclick={() => selectPost(post)}
+              >
+                <span class="result-title">{post.title}</span>
+                {#if post.category}
+                  <span class="result-cat">{post.category}</span>
+                {/if}
+              </button>
+            {/each}
+          </div>
+        {:else if showResults && filteredPosts.length === 0 && searchText.trim()}
+          <div class="search-results">
+            <div class="result-item no-result">未找到匹配结果</div>
+          </div>
+        {/if}
+      </div>
+
+      <!-- 快捷链接 -->
+      <div class="quick-links">
+        <a href={identity.github} target="_blank" rel="noopener noreferrer" class="q-chip">GitHub</a>
+        <a href={`mailto:${identity.emails[0]}`} class="q-chip">Gmail</a>
+        <a href={`mailto:${identity.emails[1]}`} class="q-chip">QQ 邮箱</a>
+        <a href="/resume?tab=ai" class="q-chip">给AI</a>
+        <a href="/rss.xml" target="_blank" rel="noopener noreferrer" class="q-chip">RSS</a>
+        <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="q-chip">llms.txt</a>
+      </div>
     </div>
-    <p class="slogan2">从0到use</p>
-  </div>
 
-  <!-- 联系方式 -->
-  <div class="contact">
-    <div class="contact-buttons">
-      <SvgButton type="google" href="mailto:tegameouse@gmail.com" />
-      <SvgButton type="github" href="https://github.com/0use-TE" />
-      <SvgButton type="microsoft" href="mailto:2216528769@qq.com" />
-    </div>
-    <p class="contact-label">联系方式</p>
-  </div>
-
-  <div class="divider"></div>
-
-  <!-- 搜索框 -->
-  <div class="search-container">
-    <div class="search-box">
-      <input
-        type="text"
-        bind:value={searchText}
-        oninput={handleInput}
-        onkeydown={handleKeydown}
-        placeholder="查找您想找的..."
-        class="search-input"
-      />
-      <button class="search-btn" onclick={openPost}>前往</button>
+    <!-- 2x2 数据概览卡片 -->
+    <div class="stats-grid span-4">
+      <a href="/blog" class="stat-tile">
+        <span class="stat-num">{allPosts.length}</span>
+        <span class="stat-label">篇博客</span>
+      </a>
+      <a href="/opensource" class="stat-tile">
+        <span class="stat-num">{featuredWorks.length + projects.length}</span>
+        <span class="stat-label">个作品</span>
+      </a>
+      <a href="/opensource" class="stat-tile">
+        <span class="stat-num">{totalStars}</span>
+        <span class="stat-label">Stars</span>
+      </a>
+      <a href="/code/code" class="stat-tile">
+        <span class="stat-num">{pets.length}</span>
+        <span class="stat-label">只伙伴 🦔🐱</span>
+      </a>
     </div>
 
-    {#if showResults && filteredPosts.length > 0}
-      <div class="search-results">
-        {#each filteredPosts as post}
-          <button
-            class="result-item"
-            class:selected={selectedPost === post}
-            onclick={() => selectPost(post)}
-          >
-            {post.title}
-          </button>
+    <!-- Row 2: 最近文章 + 独立专题 -->
+    <div class="widget span-7">
+      <div class="widget-head">
+        <h2>最近写的</h2>
+        <a href="/blog" class="widget-more">全部 →</a>
+      </div>
+      <div class="post-list">
+        {#each recentPosts as post}
+          <a href={`/blog/${post.path}`} class="post-row">
+            <span class="post-row-title">{post.title}</span>
+            {#if post.category}
+              <span class="post-row-cat">{post.category}</span>
+            {/if}
+          </a>
         {/each}
       </div>
-    {/if}
+    </div>
 
-    {#if showResults && filteredPosts.length === 0 && searchText.trim()}
-      <div class="search-results">
-        <div class="result-item no-result">未找到匹配结果</div>
+    <div class="widget span-5">
+      <div class="widget-head">
+        <h2>长文专题</h2>
+        <a href="/opensource" class="widget-more">更多 →</a>
       </div>
-    {/if}
-  </div>
+      <div class="essay-stack">
+        {#each essays as essay}
+          <a
+            href={essay.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="essay-mini"
+            class:deep-sea={essay.accent === 'deep-sea'}
+            class:warm-skin={essay.accent === 'warm-skin'}
+          >
+            <div class="essay-mini-top">
+              <span class="essay-mini-icon" aria-hidden="true">{essay.icon}</span>
+              <span class="essay-mini-label">{essay.label}</span>
+              <span class="essay-mini-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>{essay.title}</h3>
+            <p>{essay.description}</p>
+          </a>
+        {/each}
+      </div>
+    </div>
 
-  <!-- 功能卡片 -->
-  <div class="cards">
-    <Card
-      title="博客"
-      icon="📝"
-      description="在我的博客中，我会分享关于编程的各类文章以及生活中的点点滴滴，包括技术技巧、开发心得等。通过这些文章，希望能为您带来帮助,带来快乐!"
-      href="/blog"
-    />
-    <Card
-      title="作品"
-      icon="🌐"
-      description="我做的产品、开源项目、交互专题和有趣的小工具。从 Perch、OusePet 到各类开发库，欢迎来看看。"
-      href="/opensource"
-    />
-    <Card
-      title="我？"
-      icon="👤"
-      description="从 0 到 Use 的学习旅程：技术栈、时间线、实习，以及发给 AI 的背景链接，都在这里。"
-      href="/resume"
-    />
-  </div>
+    <!-- Row 3: 精选作品 + 技术栈与伙伴 -->
+    <div class="widget span-8">
+      <div class="widget-head">
+        <h2>作品</h2>
+        <a href="/opensource" class="widget-more">全部 →</a>
+      </div>
+      <div class="works-mini-grid">
+        {#each featuredWorks.slice(0, 4) as work}
+          <a href={work.url} target="_blank" rel="noopener noreferrer" class="work-mini">
+            {#if featuredThumbs[work.name]}
+              <img src={featuredThumbs[work.name]} alt={work.name} class="work-thumb" loading="lazy" />
+            {/if}
+            <div class="work-mini-body">
+              <span class="work-mini-label">{work.label}</span>
+              <h3>{work.name}</h3>
+            </div>
+          </a>
+        {/each}
+      </div>
+    </div>
+
+    <div class="widget side-stack span-4">
+      <div class="side-block">
+        <div class="widget-head">
+          <h2>平时用这些</h2>
+          <a href="/resume?tab=stack" class="widget-more">更多 →</a>
+        </div>
+        <div class="tech-pills">
+          {#each highlightTech as tech}
+            <span class="tech-pill">{tech}</span>
+          {/each}
+        </div>
+      </div>
+
+      <div class="side-divider"></div>
+
+      <a href="/code/code" class="pet-banner">
+        <div class="pet-banner-text">
+          <span class="pet-banner-title">扣嘚 &amp; 基米</span>
+          <span class="pet-banner-sub">刺猬 &amp; 银渐层</span>
+        </div>
+        <span class="pet-banner-arrow">相册 →</span>
+      </a>
+    </div>
+  </section>
 </div>
 
 <style>
-  .home {
+  .dashboard {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .span-8 { grid-column: span 8; }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+
+  @media (max-width: 900px) {
+    .span-8, .span-7, .span-5, .span-4 {
+      grid-column: span 12;
+    }
+  }
+
+  /* 通用仪表盘卡片 */
+  .widget {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 2rem 1rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .slogan-container {
-    text-align: center;
-    margin-bottom: 2rem;
+  :global([data-theme="dark"]) .widget {
+    background: #242424;
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
-  .slogan-wrapper {
+  .widget-head {
     display: flex;
-    justify-content: center;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
   }
 
-  .slogan {
-    font-size: calc(20px + 4vw);
-    font-weight: 900;
-    color: #6c45a8;
-    letter-spacing: 0;
-    transition: all 1s;
-    user-select: none;
-    display: block;
+  .widget-head h2 {
     margin: 0;
-    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #222;
   }
 
-  .slogan:hover {
-    letter-spacing: calc(4px + 2vw);
+  :global([data-theme="dark"]) .widget-head h2 {
+    color: #f0f0f0;
   }
 
-  .slogan-ext {
-    margin-left: calc(2px + 1vw);
-    position: relative;
+  .widget-more {
+    font-size: 0.8rem;
+    color: #6c45a8;
+    text-decoration: none;
+    font-weight: 500;
   }
 
-  .slogan-ext::after {
-    content: 'land';
-    color: #333;
-    letter-spacing: 0;
-    opacity: 0;
-    transition: opacity 0.3s;
-    position: absolute;
-    left: 100%;
-    top: 0;
-    white-space: nowrap;
-    margin-left: 4px;
+  .widget-more:hover {
+    text-decoration: underline;
   }
 
-  :global([data-theme="dark"]) .slogan-ext::after {
+  :global([data-theme="dark"]) .widget-more {
+    color: #b49be0;
+  }
+
+  /* Hero 卡片 */
+  .hero-widget {
+    gap: 1.1rem;
+    background: linear-gradient(135deg, #f8f5fc 0%, #ffffff 65%);
+    border-color: rgba(108, 69, 168, 0.16);
+  }
+
+  :global([data-theme="dark"]) .hero-widget {
+    background: linear-gradient(135deg, #2b2338 0%, #242424 65%);
+    border-color: rgba(157, 133, 202, 0.22);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid rgba(108, 69, 168, 0.25);
+  }
+
+  .hero-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hero-title-row h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #222;
+    line-height: 1.1;
+  }
+
+  :global([data-theme="dark"]) .hero-title-row h1 {
     color: #fff;
   }
 
-  .slogan:hover .slogan-ext::after {
-    opacity: 1;
-  }
-
-  .slogan-primary {
+  .accent {
     color: #6c45a8;
   }
 
-  .slogan2 {
-    font-size: calc(12px + 1vw);
-    font-weight: 900;
+  :global([data-theme="dark"]) .accent {
+    color: #b49be0;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    font-weight: 500;
+  }
+
+  :global([data-theme="dark"]) .status-badge {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .hero-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  :global([data-theme="dark"]) .hero-sub {
+    color: #bbb;
+  }
+
+  .slogan-tag {
     color: #ff3399;
-    margin: 0;
-    margin-top: -1rem;
-    letter-spacing: -0.1vw;
-    transition: all 1s;
-    user-select: none;
+    font-weight: 700;
   }
 
-  .slogan2:hover {
-    letter-spacing: calc(2px + 1vw);
-  }
-
-  .contact {
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .contact-buttons {
-    display: flex;
-    gap: 1rem;
-    padding: 1rem;
-    justify-content: center;
-  }
-
-  .contact-label {
-    font-size: 0.875rem;
-    color: #666;
-  }
-
-  :global([data-theme="dark"]) .contact-label {
-    color: #aaa;
-  }
-
-  .divider {
-    width: 24vw;
-    height: 1px;
-    background: #ccc;
-    margin: 2rem 0;
-  }
-
-  :global([data-theme="dark"]) .divider {
-    background: #444;
-  }
-
-  .search-container {
-    width: 100%;
-    max-width: 600px;
+  /* 搜索框 */
+  .search-wrap {
     position: relative;
-    margin-bottom: 2rem;
   }
 
   .search-box {
@@ -330,18 +507,18 @@
 
   .search-input {
     flex: 1;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    border: 2px solid #ccc;
-    border-radius: 8px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.92rem;
+    border: 1.5px solid rgba(0, 0, 0, 0.14);
+    border-radius: 10px;
     background: #fff;
     color: #333;
     transition: border-color 0.2s;
   }
 
   :global([data-theme="dark"]) .search-input {
-    background: #333;
-    border-color: #555;
+    background: #1a1a1a;
+    border-color: rgba(255, 255, 255, 0.14);
     color: #fff;
   }
 
@@ -351,20 +528,19 @@
   }
 
   .search-btn {
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    font-weight: 500;
-    border: 2px solid #6c45a8;
-    border-radius: 8px;
-    background: transparent;
-    color: #6c45a8;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background: #6c45a8;
+    color: #fff;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background 0.15s;
   }
 
   .search-btn:hover {
-    background: #6c45a8;
-    color: white;
+    background: #5a3890;
   }
 
   .search-results {
@@ -373,37 +549,51 @@
     left: 0;
     right: 0;
     background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    margin-top: 0.25rem;
-    max-height: 200px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+    margin-top: 0.35rem;
+    max-height: 220px;
     overflow-y: auto;
     z-index: 100;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   }
 
   :global([data-theme="dark"]) .search-results {
-    background: #2d2d2d;
+    background: #2b2b2b;
+    border-color: rgba(255, 255, 255, 0.12);
   }
 
   .result-item {
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     text-align: left;
     background: none;
     border: none;
-    color: #333;
+    color: inherit;
+    font-size: 0.88rem;
     cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  :global([data-theme="dark"]) .result-item {
-    color: #fff;
   }
 
   .result-item:hover,
   .result-item.selected {
-    background: rgba(108, 69, 168, 0.1);
+    background: rgba(108, 69, 168, 0.12);
+  }
+
+  .result-cat {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    color: #d97706;
+    flex-shrink: 0;
+  }
+
+  :global([data-theme="dark"]) .result-cat {
+    color: #fbbf24;
   }
 
   .result-item.no-result {
@@ -411,11 +601,384 @@
     cursor: default;
   }
 
-  .cards {
+  /* 快捷入口 */
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .q-chip {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #555;
+    background: rgba(0, 0, 0, 0.045);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.15s;
+  }
+
+  .q-chip:hover {
+    color: #6c45a8;
+    border-color: rgba(108, 69, 168, 0.35);
+    background: rgba(108, 69, 168, 0.08);
+  }
+
+  :global([data-theme="dark"]) .q-chip {
+    color: #ccc;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :global([data-theme="dark"]) .q-chip:hover {
+    color: #c3afdd;
+    border-color: rgba(157, 133, 202, 0.4);
+  }
+
+  /* 2x2 数据概览 */
+  .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .stat-tile {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .stat-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(108, 69, 168, 0.4);
+    box-shadow: 0 6px 16px rgba(108, 69, 168, 0.1);
+  }
+
+  :global([data-theme="dark"]) .stat-tile {
+    background: #242424;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :global([data-theme="dark"]) .stat-tile:hover {
+    border-color: rgba(157, 133, 202, 0.45);
+  }
+
+  .stat-num {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #6c45a8;
+    line-height: 1.1;
+  }
+
+  :global([data-theme="dark"]) .stat-num {
+    color: #b49be0;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  :global([data-theme="dark"]) .stat-label {
+    color: #aaa;
+  }
+
+  /* 最近文章列表 */
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .post-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+  }
+
+  .post-row:hover {
+    background: rgba(108, 69, 168, 0.08);
+  }
+
+  .post-row-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .post-row-cat {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    color: #d97706;
+  }
+
+  :global([data-theme="dark"]) .post-row-cat {
+    color: #fbbf24;
+  }
+
+  /* 独立专题卡片 */
+  .essay-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .essay-mini {
+    display: flex;
+    flex-direction: column;
+    padding: 0.95rem 1.05rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .essay-mini.deep-sea {
+    background: linear-gradient(145deg, #eef5fb 0%, #ffffff 75%);
+    border-color: rgba(37, 99, 166, 0.2);
+  }
+
+  .essay-mini.warm-skin {
+    background: linear-gradient(145deg, #fdf5ef 0%, #ffffff 75%);
+    border-color: rgba(194, 114, 72, 0.22);
+  }
+
+  :global([data-theme="dark"]) .essay-mini.deep-sea {
+    background: linear-gradient(145deg, #1b2838 0%, #242424 75%);
+    border-color: rgba(96, 165, 250, 0.24);
+  }
+
+  :global([data-theme="dark"]) .essay-mini.warm-skin {
+    background: linear-gradient(145deg, #322620 0%, #242424 75%);
+    border-color: rgba(251, 146, 60, 0.24);
+  }
+
+  .essay-mini:hover {
+    transform: translateY(-2px);
+    border-color: #6c45a8;
+  }
+
+  .essay-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .essay-mini-label {
+    font-size: 0.73rem;
+    color: #6c45a8;
+    font-weight: 500;
+  }
+
+  :global([data-theme="dark"]) .essay-mini-label {
+    color: #c3afdd;
+  }
+
+  .essay-mini-arrow {
+    margin-left: auto;
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+
+  .essay-mini h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .essay-mini p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #666;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global([data-theme="dark"]) .essay-mini p {
+    color: #aaa;
+  }
+
+  /* 精选作品 2x2 */
+  .works-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 560px) {
+    .works-mini-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .work-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(0, 0, 0, 0.02);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .work-mini:hover {
+    border-color: #6c45a8;
+    transform: translateY(-2px);
+  }
+
+  :global([data-theme="dark"]) .work-mini {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :global([data-theme="dark"]) .work-mini:hover {
+    border-color: #9d85ca;
+  }
+
+  .work-thumb {
+    width: 64px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #141419;
+  }
+
+  .work-mini-body {
+    min-width: 0;
+  }
+
+  .work-mini-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #6c45a8;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+
+  :global([data-theme="dark"]) .work-mini-label {
+    color: #c3afdd;
+  }
+
+  .work-mini-body h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 右下侧：技术栈 + 伙伴 */
+  .side-stack {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tech-pill {
+    font-size: 0.76rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    background: rgba(108, 69, 168, 0.1);
+    color: #6c45a8;
+    font-weight: 500;
+  }
+
+  :global([data-theme="dark"]) .tech-pill {
+    background: rgba(157, 133, 202, 0.16);
+    color: #c3afdd;
+  }
+
+  .side-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  :global([data-theme="dark"]) .side-divider {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .pet-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(108, 69, 168, 0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+  }
+
+  .pet-banner:hover {
+    background: rgba(108, 69, 168, 0.14);
+  }
+
+  .pet-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .pet-banner-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .pet-banner-sub {
+    font-size: 0.75rem;
+    color: #666;
+  }
+
+  :global([data-theme="dark"]) .pet-banner-sub {
+    color: #aaa;
+  }
+
+  .pet-banner-arrow {
+    font-size: 0.8rem;
+    color: #6c45a8;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  :global([data-theme="dark"]) .pet-banner-arrow {
+    color: #c3afdd;
   }
 </style>

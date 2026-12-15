@@ -262,29 +262,29 @@ export const essays: InteractiveEssay[] = [
 		slug: 'freud-dive',
 		title: '潜入水面之下',
 		subtitle: 'freud-dive',
-		label: '交互长文 · 精神分析',
+		label: '网页长文 · 精神分析',
 		description:
-			'一次从水面潜入海底再慢慢浮起的阅读体验。借弗洛伊德的精神分析，回看自己的成长与创伤，也把当年被写进心里的念头用 C# 一行一行重构掉。',
+			'一边学弗洛伊德的精神分析，一边试着理解自己。画了张人生水深图，也把当年被写进心里的念头用 C# 一行一行重构掉。',
 		url: 'https://0use.net/freud-dive/',
 		repo: 'https://github.com/0use-TE/freud-dive',
 		domain: '0use.net/freud-dive',
 		icon: '🧊',
 		accent: 'deep-sea',
-		cta: '潜入阅读'
+		cta: '阅读'
 	},
 	{
 		slug: 'skin-journey',
 		title: '我是怎么把脸救回来的',
 		subtitle: 'skin-journey',
-		label: '生活笔记 · 单页专题',
+		label: '生活笔记',
 		description:
-			'一个写代码的人的护肤笔记。不讲玄学，只记录每天怎么弄、实际用什么、为什么别抠，以及怎么把折腾脸的时间还给自己。',
+			'一个写代码的人的护肤笔记：每天怎么弄、实际在用什么、别抠，以及把折腾脸的时间还给自己。',
 		url: 'https://0use.net/skin-journey/',
 		repo: 'https://github.com/0use-TE/skin-journey',
 		domain: '0use.net/skin-journey',
 		icon: '🫧',
 		accent: 'warm-skin',
-		cta: '开始阅读'
+		cta: '阅读'
 	}
 ];
 

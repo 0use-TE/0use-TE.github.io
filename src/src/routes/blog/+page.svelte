@@ -154,8 +154,8 @@
   {#if filteredEssays.length > 0}
     <section class="essays-section" aria-labelledby="essays-heading">
       <div class="section-header">
-        <h2 id="essays-heading">独立专题</h2>
-        <span class="section-hint">用单独网页承载的交互长文与个人笔记</span>
+        <h2 id="essays-heading">长文专题</h2>
+        <span class="section-hint">单独做成网页的几篇</span>
       </div>
       <div class="essays-grid">
         {#each filteredEssays as essay}

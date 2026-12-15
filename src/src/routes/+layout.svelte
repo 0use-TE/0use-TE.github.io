@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../app.css';
 	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import MusicPlayer from '$lib/components/MusicPlayer.svelte';
 	import Loader from '$lib/components/Loader.svelte';
@@ -34,7 +33,6 @@
 	<div class="page-body">
 		{@render children()}
 	</div>
-	<Footer />
 </main>
 
 <MusicPlayer />

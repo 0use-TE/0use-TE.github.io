@@ -1,45 +1,57 @@
 @import "tailwindcss";
 
 /* 自定义滚动条 */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #e5e5e5;
+  background: #ececec;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #999;
+  background: #b5b5b5;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #666;
+  background: #888;
 }
 
 /* Firefox 滚动条 */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #999 #e5e5e5;
+  scrollbar-color: #b5b5b5 #ececec;
 }
 
+:root[data-theme='dark']::-webkit-scrollbar-track,
 :root[data-theme='dark'] ::-webkit-scrollbar-track {
-  background: #333;
+  background: #1a1a1a;
 }
 
+:root[data-theme='dark']::-webkit-scrollbar-thumb,
 :root[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+:root[data-theme='dark']::-webkit-scrollbar-thumb:hover,
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
   background: #666;
 }
 
-:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
-  background: #888;
-}
-
+:root[data-theme='dark'],
 :root[data-theme='dark'] * {
-  scrollbar-color: #666 #333;
+  scrollbar-color: #444 #1a1a1a;
 }
 
 :root {
