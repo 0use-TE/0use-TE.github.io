@@ -5,21 +5,21 @@
     <link>https://0use.net</link>
     <description>热爱 .NET 的开发者，分享编程笔记、开源作品与独立交互专题。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 02:48:28 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 05:37:38 GMT</lastBuildDate>
     <atom:link href="https://0use.net/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>潜入水面之下（独立专题）</title>
       <link>https://0use.net/freud-dive/</link>
       <guid isPermaLink="true">https://0use.net/freud-dive/</guid>
-      <category>交互长文 · 精神分析</category>
-      <description>一次从水面潜入海底再慢慢浮起的阅读体验。借弗洛伊德的精神分析，回看自己的成长与创伤，也把当年被写进心里的念头用 C# 一行一行重构掉。</description>
+      <category>网页长文 · 精神分析</category>
+      <description>一边学弗洛伊德的精神分析，一边试着理解自己。画了张人生水深图，也把当年被写进心里的念头用 C# 一行一行重构掉。</description>
     </item>
     <item>
       <title>我是怎么把脸救回来的（独立专题）</title>
       <link>https://0use.net/skin-journey/</link>
       <guid isPermaLink="true">https://0use.net/skin-journey/</guid>
-      <category>生活笔记 · 单页专题</category>
-      <description>一个写代码的人的护肤笔记。不讲玄学，只记录每天怎么弄、实际用什么、为什么别抠，以及怎么把折腾脸的时间还给自己。</description>
+      <category>生活笔记</category>
+      <description>一个写代码的人的护肤笔记：每天怎么弄、实际在用什么、别抠，以及把折腾脸的时间还给自己。</description>
     </item>
     <item>
       <title>README</title>
