@@ -1,6 +1,16 @@
 <script lang="ts">
-  import { projects } from '$lib/data/profile';
+  import { projects, essays } from '$lib/data/profile';
   import githubStars from '$lib/data/github-stars.json';
+
+  type WorkFilter = 'all' | 'products' | 'essays' | 'opensource';
+  let activeFilter = $state<WorkFilter>('all');
+
+  const filters: { id: WorkFilter; label: string }[] = [
+    { id: 'all', label: '全部' },
+    { id: 'products', label: '精选作品' },
+    { id: 'essays', label: '专题与随笔' },
+    { id: 'opensource', label: '开源项目' }
+  ];
 
   function getStars(repo?: string): number | null {
     if (!repo) return null;
@@ -11,15 +21,31 @@
 
 <svelte:head>
   <title>作品 · Ouse</title>
-  <meta name="description" content="Ouse 的精选作品与开源项目：Perch、OusePet、KodoLauncher、BrakeLord、ReSerialSync、OusePocket、Reverse Ports，以及各类开发库和小工具。" />
+  <meta name="description" content="Ouse 的精选作品、交互专题与开源项目：Perch、OusePet、OusePocket、KodoLauncher、BrakeLord、ReSerialSync、潜入水面之下、我是怎么把脸救回来的，以及各类开发库和小工具。" />
 </svelte:head>
 
 <div class="opensource-page">
   <h1 class="title">Ouse 的作品</h1>
-  <p class="subtitle">我做的产品、开源项目和有趣的小工具</p>
+  <p class="subtitle">我做的产品、交互专题、开源项目和有趣的小工具</p>
 
   <div class="divider"></div>
 
+  <div class="filter-bar" role="tablist" aria-label="筛选作品分类">
+    {#each filters as item}
+      <button
+        type="button"
+        role="tab"
+        aria-selected={activeFilter === item.id}
+        class="filter-pill"
+        class:active={activeFilter === item.id}
+        onclick={() => (activeFilter = item.id)}
+      >
+        {item.label}
+      </button>
+    {/each}
+  </div>
+
+  {#if activeFilter === 'all' || activeFilter === 'products'}
   <section class="products-section" aria-labelledby="products-heading">
     <h2 id="products-heading" class="section-title">精选作品</h2>
     <article class="product-feature game-feature">
@@ -111,7 +137,39 @@
       </div>
     </article>
   </section>
+  {/if}
 
+  {#if activeFilter === 'all' || activeFilter === 'essays'}
+  <section class="essays-section" aria-labelledby="essays-heading">
+    <h2 id="essays-heading" class="section-title">专题与随笔</h2>
+    <p class="section-description">用独立网页承载的个人故事、交互长文与生活笔记</p>
+    <div class="essays-grid">
+      {#each essays as essay}
+        <article class="essay-card" class:deep-sea={essay.accent === 'deep-sea'} class:warm-skin={essay.accent === 'warm-skin'}>
+          <div class="essay-meta">
+            <span class="essay-icon" aria-hidden="true">{essay.icon}</span>
+            <span class="product-label">{essay.label}</span>
+          </div>
+          <h3>
+            <a href={essay.url} target="_blank" rel="noopener noreferrer">{essay.title}</a>
+          </h3>
+          <p class="essay-desc">{essay.description}</p>
+          <span class="product-domain">{essay.domain}</span>
+          <div class="game-links essay-links">
+            <a class="link primary" href={essay.url} target="_blank" rel="noopener noreferrer">
+              {essay.cta} ↗<span class="sr-only">（在新标签页打开）</span>
+            </a>
+            <a class="link" href={essay.repo} target="_blank" rel="noopener noreferrer">
+              仓库 ↗<span class="sr-only">（在新标签页打开）</span>
+            </a>
+          </div>
+        </article>
+      {/each}
+    </div>
+  </section>
+  {/if}
+
+  {#if activeFilter === 'all' || activeFilter === 'opensource'}
   <section aria-labelledby="opensource-heading">
   <h2 id="opensource-heading" class="section-title">开源项目</h2>
   <p class="section-description">如果对你有用，欢迎 Star ⭐</p>
@@ -167,9 +225,162 @@
     {/each}
   </div>
   </section>
+  {/if}
 </div>
 
 <style>
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-pill {
+    padding: 0.42rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid rgba(108, 69, 168, 0.25);
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-pill:hover {
+    border-color: #6c45a8;
+    color: #6c45a8;
+  }
+
+  .filter-pill.active {
+    background: #6c45a8;
+    border-color: #6c45a8;
+    color: #fff;
+  }
+
+  :global([data-theme='dark']) .filter-pill {
+    background: #282828;
+    border-color: rgba(157, 133, 202, 0.3);
+    color: #ccc;
+  }
+
+  :global([data-theme='dark']) .filter-pill:hover {
+    border-color: #9d85ca;
+    color: #c3afdd;
+  }
+
+  :global([data-theme='dark']) .filter-pill.active {
+    background: #6c45a8;
+    border-color: #6c45a8;
+    color: #fff;
+  }
+
+  .essays-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .essays-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 680px) {
+    .essays-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .essay-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(108, 69, 168, 0.18);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  .essay-card.deep-sea {
+    background: linear-gradient(145deg, #edf4fb 0%, #ffffff 70%);
+    border-color: rgba(37, 99, 166, 0.22);
+  }
+
+  .essay-card.warm-skin {
+    background: linear-gradient(145deg, #fdf4ed 0%, #ffffff 70%);
+    border-color: rgba(194, 114, 72, 0.24);
+  }
+
+  .essay-card:hover {
+    border-color: #6c45a8;
+    box-shadow: 0 6px 18px rgba(108, 69, 168, 0.1);
+    transform: translateY(-2px);
+  }
+
+  :global([data-theme='dark']) .essay-card.deep-sea {
+    background: linear-gradient(145deg, #1b2838 0%, #242424 72%);
+    border-color: rgba(96, 165, 250, 0.28);
+  }
+
+  :global([data-theme='dark']) .essay-card.warm-skin {
+    background: linear-gradient(145deg, #322620 0%, #242424 72%);
+    border-color: rgba(251, 146, 60, 0.28);
+  }
+
+  :global([data-theme='dark']) .essay-card:hover {
+    border-color: #9d85ca;
+  }
+
+  .essay-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .essay-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .essay-card h3 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .essay-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .essay-card h3 a:hover {
+    color: #6c45a8;
+  }
+
+  :global([data-theme='dark']) .essay-card h3 a:hover {
+    color: #c3afdd;
+  }
+
+  .essay-desc {
+    margin: 0 0 0.85rem;
+    color: #555;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  :global([data-theme='dark']) .essay-desc {
+    color: #ccc;
+  }
+
+  .essay-links {
+    margin-top: 1rem;
+  }
+
   .section-title {
     margin: 0 0 1rem;
     font-size: 1.25rem;

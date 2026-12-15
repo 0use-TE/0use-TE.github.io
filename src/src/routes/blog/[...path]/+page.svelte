@@ -5,9 +5,18 @@
   import { goto } from '$app/navigation';
   import hljs from 'highlight.js';
   import Giscus from '$lib/components/Giscus.svelte';
+  import { BLOG_BASE_URL, BLOG_INDEX_URL } from '$lib/data/profile';
+  import cachedPosts from '$lib/data/blog-index.json';
+  import type { BlogPost } from '$lib/types';
 
-  const GITHUB_RAW = 'https://raw.githubusercontent.com/0use-TE/OuseBlog/refs/heads/main';
-  const INDEX_URL = 'https://raw.githubusercontent.com/0use-TE/OuseBlog/refs/heads/generated/index.json';
+  const initialPosts = cachedPosts as BlogPost[];
+
+  function encodeBlogPath(rawPath: string): string {
+    return rawPath
+      .split('/')
+      .map((seg) => encodeURIComponent(seg))
+      .join('/');
+  }
 
   let path = $derived(decodeURIComponent($page.params.path ?? ''));
   let content = $state('');
@@ -15,11 +24,18 @@
   let error = $state('');
   let toc = $state<{ id: string; text: string; level: number }[]>([]);
   let showToc = $state(false);
+  let readProgress = $state(0);
 
   // 所有博客列表
-  let allPosts = $state<{ title: string; path: string; category?: string }[]>([]);
-  let postsLoading = $state(true);
+  let allPosts = $state<BlogPost[]>(initialPosts);
+  let postsLoading = $state(initialPosts.length === 0);
   let searchQuery = $state('');
+
+  let currentIndex = $derived(allPosts.findIndex((p) => p.path === path));
+  let prevPost = $derived(currentIndex > 0 ? allPosts[currentIndex - 1] : null);
+  let nextPost = $derived(
+    currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null
+  );
 
   // 搜索词或博客列表变化时，始终重新计算筛选结果。
   let filteredPosts = $derived.by(() => {
@@ -51,9 +67,7 @@
       const lastSlashIndex = path.lastIndexOf('/');
       const folderPath = lastSlashIndex > -1 ? path.substring(0, lastSlashIndex + 1) : '';
 
-      // 拼接最终URL，对非ASCII字符编码
-      const encodePath = (s: string) => s.split('').map(c => c.charCodeAt(0) > 127 ? encodeURIComponent(c) : c).join('');
-      const finalUrl = `${GITHUB_RAW}/${folderPath}${cleanUrl}`.split('/').map(encodePath).join('/');
+      const finalUrl = `${BLOG_BASE_URL}/${encodeBlogPath(`${folderPath}${cleanUrl}`)}`;
       return `![${alt}](${finalUrl})`;
     });
   }
@@ -91,7 +105,7 @@
     loading = true;
     error = '';
     try {
-      const res = await fetch(`${GITHUB_RAW}/${path}`);
+      const res = await fetch(`${BLOG_BASE_URL}/${encodeBlogPath(path)}`);
       if (!res.ok) {
         throw new Error('文章不存在');
       }
@@ -161,7 +175,7 @@
   async function loadAllPosts() {
     postsLoading = true;
     try {
-      const res = await fetch(INDEX_URL);
+      const res = await fetch(BLOG_INDEX_URL);
       if (res.ok) {
         allPosts = await res.json();
       }
@@ -176,14 +190,29 @@
     goto(`/blog/${postPath}`);
   }
 
-  // 页面加载后绑定复制按钮事件
+  // 页面加载后绑定复制按钮事件与阅读进度监听
   onMount(() => {
-    document.addEventListener('click', (e) => {
+    const handleClick = (e: MouseEvent) => {
       const btn = (e.target as Element).closest('.copy-btn');
       if (btn) {
         copyCode(btn as HTMLButtonElement);
       }
-    });
+    };
+
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      readProgress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    };
+
+    document.addEventListener('click', handleClick);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    return () => {
+      document.removeEventListener('click', handleClick);
+      window.removeEventListener('scroll', updateProgress);
+    };
   });
 
   $effect(() => {
@@ -193,6 +222,8 @@
     loadAllPosts();
   });
 </script>
+
+<div class="reading-progress" style="width: {readProgress}%" aria-hidden="true"></div>
 
 <div class="blog-container" class:has-toc={toc.length > 0} class:has-left-list={allPosts.length > 0}>
   <!-- 左侧博客列表 -->
@@ -258,12 +289,117 @@
       <article class="prose">
         {@html content}
       </article>
+      {#if prevPost || nextPost}
+        <nav class="post-nav" aria-label="文章导航">
+          {#if prevPost}
+            <button type="button" class="post-nav-card prev" onclick={() => goToPost(prevPost.path)}>
+              <span class="post-nav-label">← 上一篇</span>
+              <span class="post-nav-title">{prevPost.title}</span>
+            </button>
+          {:else}
+            <div></div>
+          {/if}
+          {#if nextPost}
+            <button type="button" class="post-nav-card next" onclick={() => goToPost(nextPost.path)}>
+              <span class="post-nav-label">下一篇 →</span>
+              <span class="post-nav-title">{nextPost.title}</span>
+            </button>
+          {/if}
+        </nav>
+      {/if}
       <Giscus />
     {/if}
   </div>
 </div>
 
 <style>
+  .reading-progress {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6c45a8, #ff3399);
+    z-index: 950;
+    transition: width 0.08s linear;
+    pointer-events: none;
+  }
+
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  :global([data-theme="dark"]) .post-nav {
+    border-top-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .post-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fff;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .post-nav-card.next {
+    text-align: right;
+  }
+
+  .post-nav-card:hover {
+    border-color: #6c45a8;
+    box-shadow: 0 4px 12px rgba(108, 69, 168, 0.1);
+  }
+
+  :global([data-theme="dark"]) .post-nav-card {
+    background: #252525;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  :global([data-theme="dark"]) .post-nav-card:hover {
+    border-color: #9d85ca;
+  }
+
+  .post-nav-label {
+    font-size: 0.78rem;
+    color: #6c45a8;
+    font-weight: 500;
+  }
+
+  :global([data-theme="dark"]) .post-nav-label {
+    color: #c3afdd;
+  }
+
+  .post-nav-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  @media (max-width: 600px) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .post-nav-card.next {
+      text-align: left;
+    }
+  }
+
   .blog-container {
     max-width: 800px;
     margin: 0 auto;

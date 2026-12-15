@@ -12,6 +12,10 @@
   function closeMenu() {
     menuOpen = false;
   }
+
+  function openSearch() {
+    window.dispatchEvent(new CustomEvent('open-command-palette'));
+  }
 </script>
 
 <header class="app-bar" class:dark={isDark}>
@@ -32,6 +36,17 @@
   </nav>
 
   <div class="right">
+    <button
+      type="button"
+      class="cmd-trigger"
+      onclick={openSearch}
+      aria-label="打开全站搜索 (Ctrl+K)"
+      title="全站搜索 (Ctrl+K)"
+    >
+      <span class="cmd-trigger-icon" aria-hidden="true">🔍</span>
+      <span class="cmd-trigger-text">搜索</span>
+      <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
+    </button>
     <button class="theme-toggle" onclick={toggleTheme} aria-label="Toggle theme">
       {isDark ? '☀️' : '🌙'}
     </button>
@@ -61,15 +76,19 @@
     left: 0;
     right: 0;
     height: 64px;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     padding: 0 2rem;
     background: #ffffff;
     backdrop-filter: blur(10px);
     z-index: 1000;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     color: #333;
+  }
+
+  .left {
+    justify-self: start;
   }
 
   .app-bar.dark {
@@ -105,6 +124,7 @@
   .desktop-nav {
     display: flex;
     gap: 1.5rem;
+    justify-self: center;
   }
 
   .desktop-nav a {
@@ -142,6 +162,67 @@
   .right {
     display: flex;
     align-items: center;
+    gap: 0.4rem;
+    justify-self: end;
+  }
+
+  .cmd-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: rgba(0, 0, 0, 0.03);
+    color: #555;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .cmd-trigger:hover {
+    border-color: #6c45a8;
+    color: #6c45a8;
+    background: rgba(108, 69, 168, 0.06);
+  }
+
+  .app-bar.dark .cmd-trigger {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ccc;
+  }
+
+  .app-bar.dark .cmd-trigger:hover {
+    border-color: #9d85ca;
+    color: #c3afdd;
+  }
+
+  .cmd-trigger-icon {
+    font-size: 0.85rem;
+  }
+
+  .cmd-trigger-kbd {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.07);
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .app-bar.dark .cmd-trigger-kbd {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .cmd-trigger-text,
+    .cmd-trigger-kbd {
+      display: none;
+    }
+
+    .cmd-trigger {
+      padding: 0.4rem 0.5rem;
+    }
   }
 
   .theme-toggle {
@@ -262,6 +343,12 @@
   }
 
   @media (max-width: 768px) {
+    .app-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 1rem;
+    }
+
     .desktop-nav {
       display: none;
     }

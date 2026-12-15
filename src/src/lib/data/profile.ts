@@ -2,6 +2,8 @@ import githubStars from './github-stars.json';
 
 /** 改这一份档案，简历页、开源页和 /api/me.md 会一起更新。 */
 export const SITE_URL = 'https://0use.net';
+export const BLOG_BASE_URL = `${SITE_URL}/OuseBlog`;
+export const BLOG_INDEX_URL = `${BLOG_BASE_URL}/index.json`;
 
 export interface OpenSourceProject {
 	name: string;
@@ -14,6 +16,28 @@ export interface OpenSourceProject {
 	marketplace?: string;
 	tags: string[];
 	platform: 'github' | 'gitee';
+}
+
+export interface InteractiveEssay {
+	slug: string;
+	title: string;
+	subtitle: string;
+	label: string;
+	description: string;
+	url: string;
+	repo: string;
+	domain: string;
+	icon: string;
+	accent: 'deep-sea' | 'warm-skin';
+	cta: string;
+}
+
+export interface FeaturedWorkSummary {
+	name: string;
+	label: string;
+	description: string;
+	url: string;
+	repo?: string;
 }
 
 export const identity = {
@@ -233,6 +257,81 @@ export const projects: OpenSourceProject[] = [
 	}
 ];
 
+export const essays: InteractiveEssay[] = [
+	{
+		slug: 'freud-dive',
+		title: '潜入水面之下',
+		subtitle: 'freud-dive',
+		label: '交互长文 · 精神分析',
+		description:
+			'一次从水面潜入海底再慢慢浮起的阅读体验。借弗洛伊德的精神分析，回看自己的成长与创伤，也把当年被写进心里的念头用 C# 一行一行重构掉。',
+		url: 'https://0use.net/freud-dive/',
+		repo: 'https://github.com/0use-TE/freud-dive',
+		domain: '0use.net/freud-dive',
+		icon: '🧊',
+		accent: 'deep-sea',
+		cta: '潜入阅读'
+	},
+	{
+		slug: 'skin-journey',
+		title: '我是怎么把脸救回来的',
+		subtitle: 'skin-journey',
+		label: '生活笔记 · 单页专题',
+		description:
+			'一个写代码的人的护肤笔记。不讲玄学，只记录每天怎么弄、实际用什么、为什么别抠，以及怎么把折腾脸的时间还给自己。',
+		url: 'https://0use.net/skin-journey/',
+		repo: 'https://github.com/0use-TE/skin-journey',
+		domain: '0use.net/skin-journey',
+		icon: '🫧',
+		accent: 'warm-skin',
+		cta: '开始阅读'
+	}
+];
+
+export const featuredWorks: FeaturedWorkSummary[] = [
+	{
+		name: '栖点 · Perch',
+		label: '桌面效率岛 · Avalonia / .NET',
+		description: '常驻屏幕顶部的效率岛，集成音乐控制、番茄钟、待办、笔记、天气、文件中转与 AI 助手。',
+		url: 'https://0use.net/Perch/',
+		repo: 'https://github.com/0use-TE/Perch'
+	},
+	{
+		name: '有宠相簿 · OusePet',
+		label: '自托管宠物相簿 · NAS / Docker',
+		description: '为猫咪和刺猬准备的自托管相簿，本地识别照片与视频中的宠物并整理专属档案。',
+		url: 'https://0use.net/OusePet/',
+		repo: 'https://github.com/0use-TE/OusePet'
+	},
+	{
+		name: 'OusePocket',
+		label: '口袋设备系统 · ESP32-P4',
+		description: '运行在 ESP32-P4 上的轻量多媒体应用框架，原生 LVGL 桌面与 JSON+JS 独立应用。',
+		url: 'https://0use.net/OusePocket/',
+		repo: 'https://github.com/0use-TE/OusePocket'
+	},
+	{
+		name: 'KodoLauncher',
+		label: 'Android 启动器',
+		description: '终端原生 Android 启动器，用指令直达应用，用 HUD 一眼查看系统状态与天气。',
+		url: 'https://kodolauncher.com'
+	},
+	{
+		name: '尊不住了 · BrakeLord',
+		label: '网页游戏 · 讽刺作品',
+		description: '以尊界为题材的讽刺驾驶小游戏，支持单人挑战与同屏对战。',
+		url: 'https://0use.net/BrakeLord/',
+		repo: 'https://github.com/wuxi-game-dev/BrakeLord'
+	},
+	{
+		name: 'ReSerialSync',
+		label: '串口调试工具 · Windows / Linux',
+		description: '基于 Avalonia 与 .NET 的多串口调试工具，支持文本/HEX 收发、停靠布局与 AI 助手。',
+		url: 'https://github.com/0use-TE/ReSerialSync',
+		repo: 'https://github.com/0use-TE/ReSerialSync'
+	}
+];
+
 export const websiteStack = [
 	'SvelteKit',
 	'Svelte 5',
@@ -250,7 +349,7 @@ function projectStars(repo?: string): number | null {
 export function getProfileApi() {
 	return {
 		version: 1,
-		updated: '2026-11-03',
+		updated: new Date().toISOString().slice(0, 10),
 		format: 'ouse-profile',
 		urls: {
 			markdown: `${SITE_URL}/api/me.md`,

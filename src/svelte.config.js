@@ -12,7 +12,7 @@ const config = {
 		}),
 		prerender: {
 			handleUnseenRoutes: 'ignore',
-			entries: ['*', '/api', '/api/me.json', '/api/me.md', '/llms.txt']
+			entries: ['*', '/api', '/api/me.json', '/api/me.md', '/llms.txt', '/rss.xml']
 		}
 	}
 };

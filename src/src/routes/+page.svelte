@@ -5,8 +5,10 @@
   import SvgButton from '$lib/components/SvgButton.svelte';
   import Card from '$lib/components/Card.svelte';
   import type { BlogPost } from '$lib/types';
+  import { BLOG_INDEX_URL } from '$lib/data/profile';
+  import cachedPosts from '$lib/data/blog-index.json';
 
-  const GITHUB_RAW = 'https://raw.githubusercontent.com/0use-TE/OuseBlog/refs/heads';
+  const initialPosts = cachedPosts as BlogPost[];
 
   // 允许的路径
   const allowedPaths = ['/', '/blog', '/opensource', '/resume', '/code', '/api'];
@@ -28,17 +30,24 @@
   });
 
   let searchText = $state('');
-  let filteredPosts = $state<BlogPost[]>([]);
-  let allPosts = $state<BlogPost[]>([]);
+  let filteredPosts = $state<BlogPost[]>(initialPosts.slice(0, 5));
+  let allPosts = $state<BlogPost[]>(initialPosts);
   let showResults = $state(false);
   let selectedPost = $state<BlogPost | null>(null);
 
   // 加载博客索引
   async function loadPosts() {
     try {
-      const res = await fetch(`${GITHUB_RAW}/generated/index.json`);
-      allPosts = await res.json();
-      filteredPosts = allPosts.slice(0, 5);
+      const res = await fetch(BLOG_INDEX_URL);
+      if (res.ok) {
+        const latest = await res.json();
+        if (Array.isArray(latest) && latest.length > 0) {
+          allPosts = latest;
+          if (!searchText.trim()) {
+            filteredPosts = allPosts.slice(0, 5);
+          }
+        }
+      }
     } catch (e) {
       console.error('Failed to load posts:', e);
     }
@@ -178,7 +187,7 @@
     <Card
       title="作品"
       icon="🌐"
-      description="我做的产品、开源项目和有趣的小工具。从 KodoLauncher 到各类开源库，欢迎来看看，希望其中有你用得上的作品。"
+      description="我做的产品、开源项目、交互专题和有趣的小工具。从 Perch、OusePet 到各类开发库，欢迎来看看。"
       href="/opensource"
     />
     <Card
