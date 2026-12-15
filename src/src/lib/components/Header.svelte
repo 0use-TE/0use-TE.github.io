@@ -43,12 +43,30 @@
       aria-label="打开全站搜索 (Ctrl+K)"
       title="全站搜索 (Ctrl+K)"
     >
-      <span class="cmd-trigger-icon" aria-hidden="true">🔍</span>
+      <svg class="cmd-trigger-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
       <span class="cmd-trigger-text">搜索</span>
       <kbd class="cmd-trigger-kbd">Ctrl K</kbd>
     </button>
-    <button class="theme-toggle" onclick={toggleTheme} aria-label="Toggle theme">
-      {isDark ? '☀️' : '🌙'}
+    <button
+      type="button"
+      class="theme-toggle"
+      onclick={toggleTheme}
+      aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
+      title={isDark ? '切换到浅色模式' : '切换到深色模式'}
+    >
+      {#if isDark}
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      {:else}
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      {/if}
     </button>
     <!-- 移动端汉堡菜单按钮 -->
     <button class="menu-toggle" onclick={toggleMenu} aria-label="Toggle menu">
@@ -162,20 +180,24 @@
   .right {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     justify-self: end;
   }
 
   .cmd-trigger {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.65rem;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 36px;
+    padding: 0 0.7rem;
+    box-sizing: border-box;
     border-radius: 8px;
     border: 1px solid rgba(0, 0, 0, 0.14);
     background: rgba(0, 0, 0, 0.03);
     color: #555;
     font-size: 0.82rem;
+    line-height: 1;
     cursor: pointer;
     transition: all 0.15s;
   }
@@ -198,16 +220,18 @@
   }
 
   .cmd-trigger-icon {
-    font-size: 0.85rem;
+    flex-shrink: 0;
+    display: block;
   }
 
   .cmd-trigger-kbd {
     font-size: 0.68rem;
-    padding: 0.1rem 0.35rem;
+    padding: 0.15rem 0.35rem;
     border-radius: 4px;
     background: rgba(0, 0, 0, 0.07);
     color: inherit;
     font-family: inherit;
+    line-height: 1;
   }
 
   .app-bar.dark .cmd-trigger-kbd {
@@ -221,22 +245,42 @@
     }
 
     .cmd-trigger {
-      padding: 0.4rem 0.5rem;
+      width: 36px;
+      padding: 0;
     }
   }
 
   .theme-toggle {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    background: rgba(0, 0, 0, 0.03);
+    color: #555;
     border-radius: 8px;
-    transition: background 0.2s;
+    cursor: pointer;
+    transition: all 0.15s;
   }
 
   .theme-toggle:hover {
-    background: rgba(108, 69, 168, 0.1);
+    border-color: #6c45a8;
+    color: #6c45a8;
+    background: rgba(108, 69, 168, 0.06);
+  }
+
+  .app-bar.dark .theme-toggle {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ccc;
+  }
+
+  .app-bar.dark .theme-toggle:hover {
+    border-color: #9d85ca;
+    color: #c3afdd;
   }
 
   /* 移动端汉堡菜单按钮 */
