@@ -28,16 +28,32 @@ export interface InteractiveEssay {
 	repo: string;
 	domain: string;
 	icon: string;
-	accent: 'deep-sea' | 'warm-skin';
+	accent: 'deep-sea' | 'warm-skin' | 'dawn';
 	cta: string;
 }
 
-export interface FeaturedWorkSummary {
+export interface WorkItem {
 	name: string;
 	label: string;
 	description: string;
 	url: string;
 	repo?: string;
+	image?: string;
+	imageFit?: 'cover' | 'contain';
+	cta?: string;
+}
+
+export interface PlayItem {
+	slug: string;
+	name: string;
+	kind: 'game' | 'toy';
+	label: string;
+	description: string;
+	/** 能在线玩的填网页地址，否则填仓库地址。 */
+	url: string;
+	repo: string;
+	image: string;
+	cta: string;
 }
 
 export const identity = {
@@ -259,6 +275,20 @@ export const projects: OpenSourceProject[] = [
 
 export const essays: InteractiveEssay[] = [
 	{
+		slug: 'agi-era',
+		title: '我对未来的一点看法',
+		subtitle: 'agi-era',
+		label: '随笔 · AI 预测',
+		description:
+			'我猜 2028 到 2029 年就能实现 AGI，以后绝大多数人都不用上班。写了我为什么这么想，以及现在该做点什么。',
+		url: 'https://0use.net/agi-era/',
+		repo: 'https://github.com/0use-TE/agi-era',
+		domain: '0use.net/agi-era',
+		icon: '🌅',
+		accent: 'dawn',
+		cta: '阅读'
+	},
+	{
 		slug: 'freud-dive',
 		title: '潜入水面之下',
 		subtitle: 'freud-dive',
@@ -288,9 +318,10 @@ export const essays: InteractiveEssay[] = [
 	}
 ];
 
-export const featuredWorks: FeaturedWorkSummary[] = [
+export const products: WorkItem[] = [
 	{
 		name: '栖点 · Perch',
+		image: '/images/products/perch.png',
 		label: '桌面效率岛 · Avalonia / .NET',
 		description: '常驻屏幕顶部的效率岛，集成音乐控制、番茄钟、待办、笔记、天气、文件中转与 AI 助手。',
 		url: 'https://0use.net/Perch/',
@@ -298,6 +329,7 @@ export const featuredWorks: FeaturedWorkSummary[] = [
 	},
 	{
 		name: '有宠相簿 · OusePet',
+		image: '/images/products/ousepet.webp',
 		label: '自托管宠物相簿 · NAS / Docker',
 		description: '为猫咪和刺猬准备的自托管相簿，本地识别照片与视频中的宠物并整理专属档案。',
 		url: 'https://0use.net/OusePet/',
@@ -305,6 +337,8 @@ export const featuredWorks: FeaturedWorkSummary[] = [
 	},
 	{
 		name: 'OusePocket',
+		image: '/images/products/ousepocket.jpg',
+		imageFit: 'contain',
 		label: '口袋设备系统 · ESP32-P4',
 		description: '运行在 ESP32-P4 上的轻量多媒体应用框架，原生 LVGL 桌面与 JSON+JS 独立应用。',
 		url: 'https://0use.net/OusePocket/',
@@ -312,12 +346,16 @@ export const featuredWorks: FeaturedWorkSummary[] = [
 	},
 	{
 		name: 'KodoLauncher',
+		image: '/images/products/kodo-home.jpg',
+		imageFit: 'contain',
 		label: 'Android 启动器',
 		description: '终端原生 Android 启动器，用指令直达应用，用 HUD 一眼查看系统状态与天气。',
 		url: 'https://kodolauncher.com'
 	},
 	{
 		name: '尊不住了 · BrakeLord',
+		image: '/images/products/brakelord.png',
+		cta: '开始游戏',
 		label: '网页游戏 · 讽刺作品',
 		description: '以尊界为题材的讽刺驾驶小游戏，支持单人挑战与同屏对战。',
 		url: 'https://0use.net/BrakeLord/',
@@ -325,11 +363,412 @@ export const featuredWorks: FeaturedWorkSummary[] = [
 	},
 	{
 		name: 'ReSerialSync',
+		image: '/images/products/reserialsync.png',
 		label: '串口调试工具 · Windows / Linux',
 		description: '基于 Avalonia 与 .NET 的多串口调试工具，支持文本/HEX 收发、停靠布局与 AI 助手。',
 		url: 'https://github.com/0use-TE/ReSerialSync',
 		repo: 'https://github.com/0use-TE/ReSerialSync'
 	}
+];
+
+/** 游戏与小玩具，主页显示前 4 个。 */
+export const playItems: PlayItem[] = [
+	{
+		slug: 'HeroGuild',
+		name: '勇者协会',
+		kind: 'game',
+		label: '网页游戏 · 像素动作',
+		description:
+			'老派西幻像素动作游戏。封印破裂，一块英灵石落到了刚来登记的 F 级见习剑士面前。',
+		url: 'https://0use.net/HeroGuild/',
+		repo: 'https://github.com/0use-TE/HeroGuild',
+		image: '/images/games/heroguild.webp',
+		cta: '开始游戏'
+	},
+	{
+		slug: 'moon-ferry',
+		name: '月渡 · 归灯',
+		kind: 'game',
+		label: '网页游戏 · 双人合作解谜',
+		description:
+			'狐狸烬和月兔汐捡到一盏没寄出去的河灯，要赶在天亮前把信送到对岸。可以同屏双人，也可以一个人切换角色。',
+		url: 'https://0use.net/moon-ferry/',
+		repo: 'https://github.com/0use-TE/moon-ferry',
+		image: '/images/games/moon-ferry.webp',
+		cta: '开始游戏'
+	},
+	{
+		slug: 'ashen-blade',
+		name: '烬刃',
+		kind: 'game',
+		label: '网页游戏 · 3D 格斗',
+		description:
+			'用 Three.js 做的 3D 格斗，可以打人机，也可以同一台电脑双人对战。',
+		url: 'https://0use.net/ashen-blade/',
+		repo: 'https://github.com/0use-TE/ashen-blade',
+		image: '/images/games/ashen-blade.webp',
+		cta: '开始游戏'
+	},
+	{
+		slug: 'jimi-pet',
+		name: '基米桌宠',
+		kind: 'toy',
+		label: '小玩具 · 像素猫',
+		description:
+			'用我家猫基米做的桌宠，住在一个小桌面上。点它、拎它、喂它、逗它，右键打开菜单。',
+		url: 'https://0use.net/jimi-pet/',
+		repo: 'https://github.com/0use-TE/jimi-pet',
+		image: '/images/games/jimi-pet.webp',
+		cta: '去逗猫'
+	},
+	{
+		slug: 'drift-bottle',
+		name: '漂流瓶',
+		kind: 'toy',
+		label: '小玩具 · 匿名纸条',
+		description:
+			'写一张纸条装进瓶子扔进海里，再捞起陌生人的瓶子。可以回信，对话只有你们两个人能看到。',
+		url: 'https://0use.net/drift-bottle/',
+		repo: 'https://github.com/0use-TE/drift-bottle',
+		image: '/images/games/drift-bottle.webp',
+		cta: '去海边'
+	},
+	{
+		slug: 'pixel-wall',
+		name: '像素墙',
+		kind: 'toy',
+		label: '小玩具 · 多人画布',
+		description:
+			'大家共用的 256×256 画布，每人每 20 秒放一格，一起慢慢拼出一幅画。',
+		url: 'https://0use.net/pixel-wall/',
+		repo: 'https://github.com/0use-TE/pixel-wall',
+		image: '/images/games/pixel-wall.webp',
+		cta: '去画一格'
+	},
+	{
+		slug: 'issen',
+		name: '一闪 · ISSEN',
+		kind: 'game',
+		label: '离线游戏 · 双人对决',
+		description:
+			'月下芒原，两名剑客共用一个键盘，先赢三局者胜。下载一个 HTML 文件就能离线玩。',
+		url: 'https://github.com/0use-TE/issen',
+		repo: 'https://github.com/0use-TE/issen',
+		image: '/images/games/issen.webp',
+		cta: '去仓库下载'
+	},
+	{
+		slug: 'island2d',
+		name: '我们的小岛',
+		kind: 'game',
+		label: '像素沙盒 · 可联机',
+		description:
+			'遭遇暴风雨后在小岛上醒来，采集、种植、建造、探索。需要自己启动服务端，可以和朋友联机。',
+		url: 'https://github.com/0use-TE/island2d',
+		repo: 'https://github.com/0use-TE/island2d',
+		image: '/images/games/island2d.webp',
+		cta: '去仓库看看'
+	}
+];
+
+export const moreWorks: WorkItem[] = [
+	{
+		name: 'Nestune',
+		label: '音乐空间 · 多端',
+		description: '可以和朋友一起听歌、也可以一起画画的音乐空间。',
+		url: 'https://0use.net/Nestune/',
+		repo: 'https://github.com/0use-TE/Nestune',
+		image: '/images/works/Nestune.webp'
+	},
+	{
+		name: 'SolderBox',
+		label: '库存管理 · Tauri / PWA',
+		description: '本地优先的焊接装备与电子元器件库存管理工具，数据都存在自己电脑里。',
+		url: 'https://0use.net/SolderBox/',
+		repo: 'https://github.com/0use-TE/SolderBox',
+		image: '/images/works/SolderBox.webp'
+	},
+	{
+		name: 'ClearWall',
+		label: 'Windows 工具 · Rust',
+		description: '极简的 Windows 防火墙管理工具，直接读写系统自带的防火墙规则，不装驱动。',
+		url: 'https://0use.net/ClearWall/',
+		repo: 'https://github.com/0use-TE/ClearWall',
+		image: '/images/works/ClearWall.webp'
+	},
+	{
+		name: '一隧 · OneTunnel',
+		label: 'Android 应用',
+		description: '一个安卓 App，统一连接 Clash、WireGuard 和 Tailscale。',
+		url: 'https://0use.net/OneTunnel/',
+		repo: 'https://github.com/0use-TE/OneTunnel',
+		image: '/images/works/OneTunnel.webp'
+	},
+	{
+		name: 'chip-tour',
+		label: '嵌入式入门 · 3D 图解',
+		description: '代码交给 AI 写，芯片、电路、板子你得看得懂。用 3D 和动画把一块开发板拆开讲明白。',
+		url: 'https://0use.net/chip-tour/',
+		repo: 'https://github.com/0use-TE/chip-tour',
+		image: '/images/works/chip-tour.webp'
+	},
+	{
+		name: '点亮 ESP32',
+		label: '嵌入式 · 3D 动画',
+		description: 'ESP32 开发板的 3D 动画：拆解组装、烧录启动，最后点亮那颗蓝色 LED。',
+		url: 'https://0use.net/light-up-esp32/',
+		repo: 'https://github.com/0use-TE/light-up-esp32',
+		image: '/images/works/light-up-esp32.webp'
+	},
+	{
+		name: 'Pinpedia',
+		label: '单片机引脚百科',
+		description: '交互式 MCU 引脚图，讲清楚每个引脚能干什么，以及怎么接线。',
+		url: 'https://0use.net/pinpedia/',
+		repo: 'https://github.com/0use-TE/pinpedia',
+		image: '/images/works/pinpedia.webp'
+	},
+	{
+		name: 'PCB 元件清单',
+		label: '电子元件速查',
+		description: '日常画板常用元件的规格和用途，可以勾选需要的条目并记录数量。',
+		url: 'https://0use.net/PCB-Parts/',
+		repo: 'https://github.com/0use-TE/PCB-Parts',
+		image: '/images/works/PCB-Parts.webp'
+	},
+	{
+		name: 'ESP32P4USBCam',
+		label: 'ESP32-P4 · 图传',
+		description: '把 USB 摄像头的画面经以太网推送出来，约 20fps。',
+		url: 'https://0use.net/ESP32P4USBCam/',
+		repo: 'https://github.com/0use-TE/ESP32P4USBCam',
+		image: '/images/works/ESP32P4USBCam.webp'
+	},
+	{
+		name: 'ControlLab',
+		label: 'PID 仿真 · Avalonia',
+		description: '用 ESP32 调节加热功率的恒温箱 PID 控制仿真，完全由 GPT 做的。',
+		url: 'https://0use.net/GPTShit/',
+		repo: 'https://github.com/0use-TE/GPTShit',
+		image: '/images/works/GPTShit.webp'
+	},
+	{
+		name: '从句子开始',
+		label: '英语读写练习',
+		description: '给中文初学者的英语语法与读写练习，有双语例句、互动练习和语法地图。',
+		url: 'https://0use.net/EnglishLearn/',
+		repo: 'https://github.com/0use-TE/EnglishLearn'
+	},
+	{
+		name: '史纲 · 时序',
+		label: '考研政治复习',
+		description: '中国近现代史交互时间轴：重要事件、历史意义、易错辨析和判断自测。',
+		url: 'https://0use.net/ModernChineseHistory/',
+		repo: 'https://github.com/0use-TE/ModernChineseHistory',
+		image: '/images/works/ModernChineseHistory.webp'
+	},
+	{
+		name: 'Recallix',
+		label: '考研背单词',
+		description: '用主动回忆和艾宾浩斯遗忘曲线背考研单词的网页应用。',
+		url: 'https://github.com/0use-TE/Recallix',
+		repo: 'https://github.com/0use-TE/Recallix'
+	},
+	{
+		name: '墨页',
+		label: 'Android 应用 · Markdown',
+		description: '安卓上的 Markdown 应用，支持键盘访问键和明暗主题。',
+		url: 'https://github.com/0use-TE/inkstone-md',
+		repo: 'https://github.com/0use-TE/inkstone-md'
+	},
+	{
+		name: 'OuseCode',
+		label: 'Android 应用 · AI 编程',
+		description: '在安卓上独立运行 OpenCode，内置 Ubuntu 环境，不需要 Termux 或 Root。',
+		url: 'https://github.com/0use-TE/OuseCode',
+		repo: 'https://github.com/0use-TE/OuseCode'
+	},
+	{
+		name: 'OuseDeskKeys',
+		label: 'Android 工具 · 快捷键',
+		description: '给联想平板工作台模式用的键盘快捷键：切换任务栏应用、最小化窗口、截图。',
+		url: 'https://github.com/0use-TE/OuseDeskKeys',
+		repo: 'https://github.com/0use-TE/OuseDeskKeys'
+	},
+	{
+		name: 'OuseKeyTester',
+		label: 'Android 工具 · 按键测试',
+		description: '看清每一次按键：大字显示键码和扫描码，并记录本地日志。',
+		url: 'https://0use.net/OuseKeyTester/',
+		repo: 'https://github.com/0use-TE/OuseKeyTester',
+		image: '/images/works/OuseKeyTester.webp'
+	},
+	{
+		name: 'android-compose-ubuntu-arm64',
+		label: '构建脚本 · ARM64',
+		description: '在 Ubuntu ARM64 上直接构建 Compose APK，不用 Android Studio 和 Docker。',
+		url: 'https://github.com/0use-TE/android-compose-ubuntu-arm64',
+		repo: 'https://github.com/0use-TE/android-compose-ubuntu-arm64'
+	},
+	{
+		name: 'OuseCraftHub',
+		label: 'Windows 启动器 · Tauri',
+		description: 'OuseCraft 的 Windows 启动器。',
+		url: 'https://github.com/0use-TE/OuseCraftHub',
+		repo: 'https://github.com/0use-TE/OuseCraftHub'
+	},
+	{
+		name: 'Codex Multi Launcher',
+		label: 'Windows 工具 · Tauri 移植版',
+		description: '同时开多个互相隔离的 Codex 窗口，由上游的 Electron 版移植到 Tauri 2。',
+		url: 'https://github.com/0use-TE/codex-multi-launcher-tauri',
+		repo: 'https://github.com/0use-TE/codex-multi-launcher-tauri'
+	},
+	{
+		name: 'UnityTheme.Avalonia',
+		label: 'Avalonia 主题',
+		description: '长得像 Unity 编辑器的 Avalonia 主题：深色、紧凑、高密度。',
+		url: 'https://0use.net/UnityTheme.Avalonia/',
+		repo: 'https://github.com/0use-TE/UnityTheme.Avalonia'
+	},
+	{
+		name: 'FloatPanel.Avalonia',
+		label: 'Avalonia 布局',
+		description: '类似 Flex 的 Avalonia 布局控件，可以在浏览器里边调边看。',
+		url: 'https://0use.net/FloatPanel.Avalonia/',
+		repo: 'https://github.com/0use-TE/FloatPanel.Avalonia',
+		image: '/images/works/FloatPanel.Avalonia.webp'
+	},
+	{
+		name: 'Godonia',
+		label: 'Godot 4 · Avalonia',
+		description: '在 Godot 4 里嵌入 Avalonia 界面的桥接库。',
+		url: 'https://github.com/0use-TE/Godonia',
+		repo: 'https://github.com/0use-TE/Godonia'
+	},
+	{
+		name: 'Ouse.Godot.DependencyInjection',
+		label: 'Godot 4 · 依赖注入',
+		description: '给 Godot 4 (.NET) 用的场景树级联依赖注入。',
+		url: 'https://0use.net/GodotDI/',
+		repo: 'https://github.com/0use-TE/GodotDI',
+		image: '/images/works/GodotDI.webp'
+	},
+	{
+		name: 'Ouse.Diagnostics',
+		label: 'Avalonia · AI 调试',
+		description: '在运行中的 Avalonia 窗口里点一下控件，AI 就知道你说的是哪一个。',
+		url: 'https://0use.net/Ouse.Diagnostics/',
+		repo: 'https://github.com/0use-TE/Ouse.Diagnostics',
+		image: '/images/works/Ouse.Diagnostics.webp'
+	},
+	{
+		name: 'TwinEngine',
+		label: 'Avalonia · 3D 控件',
+		description: '基于 Avalonia 的跨平台 3D 控件，这里是它的网页演示。',
+		url: 'https://0use.net/TwinEngineWebDemo/',
+		repo: 'https://github.com/0use-TE/TwinEngineWebDemo'
+	},
+	{
+		name: 'SerialSync',
+		label: '串口调试 · Blazor Hybrid',
+		description: '用 Blazor Hybrid 做的串口调试工具，ReSerialSync 的前身。',
+		url: 'https://github.com/0use-TE/SerialSync',
+		repo: 'https://github.com/0use-TE/SerialSync'
+	},
+	{
+		name: 'SimpleShare',
+		label: '文件传输 · Blazor Server',
+		description: '简单的文件中转工具，能限制总大小和单次上传大小。',
+		url: 'https://github.com/0use-TE/ShareFileForSimple',
+		repo: 'https://github.com/0use-TE/ShareFileForSimple'
+	},
+	{
+		name: 'ElevatorSimulationer',
+		label: '模拟程序',
+		description: '电梯模拟程序。',
+		url: 'https://0use.net/ElevatorSimulationer/',
+		repo: 'https://github.com/0use-TE/ElevatorSimulationer'
+	},
+	{
+		name: 'BlazorServerWithIdentityTemplate',
+		label: '.NET 项目模板',
+		description: '带登录认证、EF Core 和 MudBlazor 的 Blazor Server 项目模板。',
+		url: 'https://github.com/0use-TE/BlazorServerWithIdentityTemplate',
+		repo: 'https://github.com/0use-TE/BlazorServerWithIdentityTemplate'
+	},
+	{
+		name: 'PrismAvaloniaWithMSDITemplate',
+		label: '.NET 项目模板',
+		description: '接入微软依赖注入的 Prism + Avalonia 项目模板。',
+		url: 'https://github.com/0use-TE/PrismAvaloniaWithMSDITempalte',
+		repo: 'https://github.com/0use-TE/PrismAvaloniaWithMSDITempalte'
+	},
+	{
+		name: '0use学习革命网',
+		label: '个人网站 · 红色门户版',
+		description: '本站的红色政府门户风格版本，三栏首页、公文式列表。',
+		url: 'https://0use.net/redweb/',
+		repo: 'https://github.com/0use-TE/redweb',
+		image: '/images/works/redweb.webp'
+	},
+	{
+		name: '小乖',
+		label: '宠物主页',
+		description: '非洲迷你刺猬小乖的主页。',
+		url: 'https://0use.net/xiaoguai/',
+		repo: 'https://github.com/0use-TE/xiaoguai',
+		image: '/images/works/xiaoguai.webp'
+	}
+];
+
+/** 转载、整理的资料，不是我的原创。 */
+export const archives: WorkItem[] = [
+	{
+		name: '户晨风选集',
+		label: '资料整理 · 文字稿',
+		description: '户晨风 2023 到 2025 年的直播文字稿，做成了可以翻阅的网页。文字稿来自 Olcmyk/HuChenFeng。',
+		url: 'https://0use.net/HuChenFeng/',
+		repo: 'https://github.com/0use-TE/HuChenFeng',
+		image: '/images/works/HuChenFeng.webp',
+		cta: '翻阅'
+	},
+	{
+		name: '孟子涵 · 相关材料汇编',
+		label: '资料整理 · 转载',
+		description: '整理留存此前公开的孟子涵相关材料，文中的“我”均指原作者。内容未经独立核实，转载不代表认同。',
+		url: 'https://0use.net/Cyber-Museum-Zihan-Meng/',
+		repo: 'https://github.com/0use-TE/Cyber-Museum-Zihan-Meng',
+		image: '/images/works/Cyber-Museum-Zihan-Meng.webp',
+		cta: '阅读'
+	}
+];
+
+/** 全部作品，作品页按这个顺序平铺，不分类。 */
+export const allWorks: WorkItem[] = [
+	...products,
+	...playItems,
+	...essays.map(({ title, label, description, url, repo, cta, slug }) => ({
+		name: title,
+		label,
+		description,
+		url,
+		repo,
+		cta,
+		image: `/images/works/${slug}.webp`
+	})),
+	...projects.map((project) => ({
+		name: project.name,
+		label: project.tags.slice(0, 2).join(' · '),
+		description: project.description,
+		url: project.marketplace ?? project.docs ?? project.url,
+		repo: project.url,
+		image: project.image,
+		imageFit: project.imageFit,
+		cta: project.marketplace ? '安装扩展' : project.docs ? '看文档' : undefined
+	})),
+	...moreWorks,
+	...archives
 ];
 
 export const websiteStack = [
@@ -374,6 +813,13 @@ export function getProfileApi() {
 			platform: project.platform,
 			stars: projectStars(project.githubRepo)
 		})),
+		works: allWorks.map(({ name, label, description, url, repo }) => ({
+			name,
+			label,
+			description,
+			url,
+			repo
+		})),
 		timeline,
 		qa,
 		website: {
@@ -409,6 +855,10 @@ export function renderProfileMarkdown(): string {
 			return lines.filter(Boolean).join('\n');
 		})
 		.join('\n\n');
+
+	const worksBlock = allWorks
+		.map((item) => `- [${item.name}](${item.url})（${item.label}）：${item.description}`)
+		.join('\n');
 
 	const experience = internships
 		.map(
@@ -449,6 +899,10 @@ ${certs.map((item) => `- ${item}`).join('\n')}
 ## 开源项目
 
 ${projectBlocks}
+
+## 全部作品
+
+${worksBlock}
 
 ## 实习
 

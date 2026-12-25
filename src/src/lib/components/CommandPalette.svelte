@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount, tick } from 'svelte';
-  import { essays, featuredWorks, projects } from '$lib/data/profile';
+  import { allWorks, essays } from '$lib/data/profile';
   import { theme, toggleTheme } from '$lib/stores/theme';
   import cachedPosts from '$lib/data/blog-index.json';
   import type { BlogPost } from '$lib/types';
@@ -46,7 +46,7 @@
       id: 'nav-works',
       group: '页面',
       title: '作品',
-      subtitle: '精选作品、专题与开源项目',
+      subtitle: '我做过的全部东西',
       icon: '🌐',
       keywords: 'opensource projects works',
       action: () => goto('/opensource')
@@ -105,24 +105,17 @@
       keywords: `${e.slug} ${e.subtitle} ${e.description}`,
       action: () => window.open(e.url, '_blank', 'noopener,noreferrer')
     })),
-    ...featuredWorks.map((w) => ({
-      id: `work-${w.name}`,
-      group: '精选作品',
-      title: w.name,
-      subtitle: w.label,
-      icon: '✨',
-      keywords: w.description,
-      action: () => window.open(w.url, '_blank', 'noopener,noreferrer')
-    })),
-    ...projects.map((p) => ({
-      id: `proj-${p.name}`,
-      group: '开源项目',
-      title: p.name,
-      subtitle: p.tags.join(' · '),
-      icon: '📦',
-      keywords: p.description,
-      action: () => window.open(p.url, '_blank', 'noopener,noreferrer')
-    }))
+    ...allWorks
+      .filter((w) => !essays.some((e) => e.url === w.url))
+      .map((w) => ({
+        id: `work-${w.url}`,
+        group: '作品',
+        title: w.name,
+        subtitle: w.label,
+        icon: '✨',
+        keywords: `${w.url} ${w.description}`,
+        action: () => window.open(w.url, '_blank', 'noopener,noreferrer')
+      }))
   ]);
 
   const results = $derived.by<CommandItem[]>(() => {

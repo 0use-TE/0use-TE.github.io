@@ -5,11 +5,12 @@
   import type { BlogPost } from '$lib/types';
   import {
     BLOG_INDEX_URL,
+    allWorks,
     essays,
-    featuredWorks,
     identity,
     pets,
-    projects,
+    playItems,
+    products,
     techStack
   } from '$lib/data/profile';
   import cachedPosts from '$lib/data/blog-index.json';
@@ -24,13 +25,6 @@
   );
 
   const highlightTech = techStack.flatMap((g) => g.items).slice(0, 10);
-
-  const featuredThumbs: Record<string, string> = {
-    '栖点 · Perch': '/images/products/perch.png',
-    '有宠相簿 · OusePet': '/images/products/ousepet.webp',
-    OusePocket: '/images/products/ousepocket.jpg',
-    KodoLauncher: '/images/products/kodo-home.jpg'
-  };
 
   onMount(() => {
     const path = $page.url.pathname;
@@ -51,7 +45,7 @@
   let showResults = $state(false);
   let selectedPost = $state<BlogPost | null>(null);
 
-  let recentPosts = $derived(allPosts.slice(0, 5));
+  let recentPosts = $derived(allPosts.slice(0, 7));
 
   async function loadPosts() {
     try {
@@ -218,7 +212,7 @@
         <span class="stat-label">篇博客</span>
       </a>
       <a href="/opensource" class="stat-tile">
-        <span class="stat-num">{featuredWorks.length + projects.length}</span>
+        <span class="stat-num">{allWorks.length}</span>
         <span class="stat-label">个作品</span>
       </a>
       <a href="/opensource" class="stat-tile">
@@ -263,6 +257,7 @@
             class="essay-mini"
             class:deep-sea={essay.accent === 'deep-sea'}
             class:warm-skin={essay.accent === 'warm-skin'}
+            class:dawn={essay.accent === 'dawn'}
           >
             <div class="essay-mini-top">
               <span class="essay-mini-icon" aria-hidden="true">{essay.icon}</span>
@@ -276,17 +271,17 @@
       </div>
     </div>
 
-    <!-- Row 3: 精选作品 + 技术栈与伙伴 -->
+    <!-- Row 3: 作品 + 技术栈与伙伴 -->
     <div class="widget span-8">
       <div class="widget-head">
         <h2>作品</h2>
         <a href="/opensource" class="widget-more">全部 →</a>
       </div>
       <div class="works-mini-grid">
-        {#each featuredWorks.slice(0, 4) as work}
+        {#each products.slice(0, 4) as work}
           <a href={work.url} target="_blank" rel="noopener noreferrer" class="work-mini">
-            {#if featuredThumbs[work.name]}
-              <img src={featuredThumbs[work.name]} alt={work.name} class="work-thumb" loading="lazy" />
+            {#if work.image}
+              <img src={work.image} alt={work.name} class="work-thumb" loading="lazy" />
             {/if}
             <div class="work-mini-body">
               <span class="work-mini-label">{work.label}</span>
@@ -320,6 +315,25 @@
         <span class="pet-banner-arrow">相册 →</span>
       </a>
     </div>
+
+    <!-- Row 4: 游戏与小玩具 -->
+    <div class="widget span-12">
+      <div class="widget-head">
+        <h2>玩一会儿</h2>
+        <a href="/opensource" class="widget-more">全部 →</a>
+      </div>
+      <div class="play-grid">
+        {#each playItems.slice(0, 4) as item}
+          <a href={item.url} target="_blank" rel="noopener noreferrer" class="play-mini">
+            <img src={item.image} alt="" width="800" height="450" loading="lazy" />
+            <div class="play-mini-body">
+              <span class="work-mini-label">{item.label}</span>
+              <h3>{item.name}</h3>
+            </div>
+          </a>
+        {/each}
+      </div>
+    </div>
   </section>
 </div>
 
@@ -336,6 +350,7 @@
     gap: 1.15rem;
   }
 
+  .span-12 { grid-column: span 12; }
   .span-8 { grid-column: span 8; }
   .span-7 { grid-column: span 7; }
   .span-5 { grid-column: span 5; }
@@ -765,6 +780,16 @@
     border-color: rgba(194, 114, 72, 0.22);
   }
 
+  .essay-mini.dawn {
+    background: linear-gradient(145deg, #f5f0fd 0%, #ffffff 75%);
+    border-color: rgba(108, 69, 168, 0.22);
+  }
+
+  :global([data-theme="dark"]) .essay-mini.dawn {
+    background: linear-gradient(145deg, #2b2338 0%, #242424 75%);
+    border-color: rgba(157, 133, 202, 0.3);
+  }
+
   :global([data-theme="dark"]) .essay-mini.deep-sea {
     background: linear-gradient(145deg, #1b2838 0%, #242424 75%);
     border-color: rgba(96, 165, 250, 0.24);
@@ -825,7 +850,7 @@
     color: #aaa;
   }
 
-  /* 精选作品 2x2 */
+  /* 作品 2x2 */
   .works-mini-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -897,6 +922,61 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* 游戏与小玩具 */
+  .play-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 760px) {
+    .play-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .play-mini {
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(0, 0, 0, 0.02);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .play-mini:hover {
+    border-color: #6c45a8;
+    transform: translateY(-2px);
+  }
+
+  :global([data-theme="dark"]) .play-mini {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  :global([data-theme="dark"]) .play-mini:hover {
+    border-color: #9d85ca;
+  }
+
+  .play-mini img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .play-mini-body {
+    padding: 0.7rem 0.8rem 0.8rem;
+  }
+
+  .play-mini-body h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   /* 右下侧：技术栈 + 伙伴 */

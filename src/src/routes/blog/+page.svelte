@@ -9,27 +9,13 @@
   const initialPosts = cachedPosts as BlogPost[];
 
   let searchContent = $state('');
-  let selectedCategory = $state('');
   let allPosts = $state<BlogPost[]>(initialPosts);
   let loading = $state(initialPosts.length === 0);
 
   // 获取URL查询参数 (b = blog filter) - 仅在浏览器端使用
   let b = $derived(browser ? $page.url.searchParams.get('b') || '' : '');
 
-  let categories = $derived.by(() => {
-    const counts = new Map<string, number>();
-    for (const post of allPosts) {
-      if (post.category) {
-        counts.set(post.category, (counts.get(post.category) ?? 0) + 1);
-      }
-    }
-    return Array.from(counts.entries())
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count);
-  });
-
   let filteredEssays = $derived.by(() => {
-    if (selectedCategory) return [];
     const q = searchContent.trim().toLowerCase();
     if (!q) return essays;
     return essays.filter(
@@ -44,7 +30,6 @@
   let filteredPosts = $derived.by(() => {
     const q = searchContent.trim().toLowerCase();
     return allPosts.filter((p) => {
-      if (selectedCategory && p.category !== selectedCategory) return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -79,10 +64,6 @@
       }
       goto(url.toString());
     }
-  }
-
-  function selectCategory(cat: string) {
-    selectedCategory = selectedCategory === cat ? '' : cat;
   }
 
   function openPost(path: string) {
@@ -128,29 +109,6 @@
     />
   </div>
 
-  {#if categories.length > 0}
-    <div class="category-bar" role="tablist" aria-label="按分类筛选">
-      <button
-        type="button"
-        class="cat-pill"
-        class:active={selectedCategory === ''}
-        onclick={() => (selectedCategory = '')}
-      >
-        全部 <span class="cat-count">{allPosts.length}</span>
-      </button>
-      {#each categories as cat}
-        <button
-          type="button"
-          class="cat-pill"
-          class:active={selectedCategory === cat.name}
-          onclick={() => selectCategory(cat.name)}
-        >
-          {cat.name} <span class="cat-count">{cat.count}</span>
-        </button>
-      {/each}
-    </div>
-  {/if}
-
   {#if filteredEssays.length > 0}
     <section class="essays-section" aria-labelledby="essays-heading">
       <div class="section-header">
@@ -159,7 +117,7 @@
       </div>
       <div class="essays-grid">
         {#each filteredEssays as essay}
-          <article class="essay-card" class:deep-sea={essay.accent === 'deep-sea'} class:warm-skin={essay.accent === 'warm-skin'}>
+          <article class="essay-card" class:deep-sea={essay.accent === 'deep-sea'} class:warm-skin={essay.accent === 'warm-skin'} class:dawn={essay.accent === 'dawn'}>
             <div class="essay-top">
               <span class="essay-icon" aria-hidden="true">{essay.icon}</span>
               <span class="essay-label">{essay.label}</span>
@@ -184,9 +142,7 @@
 
   <section class="posts-section" aria-labelledby="posts-heading">
     <div class="section-header">
-      <h2 id="posts-heading">
-        {selectedCategory ? `分类：${selectedCategory}` : '全部文章'}
-      </h2>
+      <h2 id="posts-heading">全部文章</h2>
       <span class="section-hint">共 {filteredPosts.length} 篇</span>
     </div>
 
@@ -219,7 +175,7 @@
   }
 
   .search-box {
-    margin-bottom: 1rem;
+    margin-bottom: 1.75rem;
   }
 
   .search-input {
@@ -243,60 +199,6 @@
   .search-input:focus {
     outline: none;
     border-color: #6c45a8;
-  }
-
-  .category-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.75rem;
-  }
-
-  .cat-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0.75rem;
-    font-size: 0.82rem;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    background: #fff;
-    color: #555;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .cat-pill:hover {
-    border-color: #6c45a8;
-    color: #6c45a8;
-  }
-
-  .cat-pill.active {
-    background: #6c45a8;
-    border-color: #6c45a8;
-    color: #fff;
-  }
-
-  .cat-count {
-    font-size: 0.72rem;
-    opacity: 0.75;
-  }
-
-  :global([data-theme="dark"]) .cat-pill {
-    background: #282828;
-    border-color: rgba(255, 255, 255, 0.12);
-    color: #ccc;
-  }
-
-  :global([data-theme="dark"]) .cat-pill:hover {
-    border-color: #9d85ca;
-    color: #c3afdd;
-  }
-
-  :global([data-theme="dark"]) .cat-pill.active {
-    background: #6c45a8;
-    border-color: #6c45a8;
-    color: #fff;
   }
 
   .section-header {
@@ -334,7 +236,7 @@
 
   .essays-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
 
@@ -368,6 +270,16 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
     border-color: #6c45a8;
+  }
+
+  .essay-card.dawn {
+    background: linear-gradient(145deg, #f5f0fd 0%, #ffffff 65%);
+    border-color: rgba(108, 69, 168, 0.22);
+  }
+
+  :global([data-theme="dark"]) .essay-card.dawn {
+    background: linear-gradient(145deg, #2b2338 0%, #242424 70%);
+    border-color: rgba(157, 133, 202, 0.3);
   }
 
   :global([data-theme="dark"]) .essay-card.deep-sea {
