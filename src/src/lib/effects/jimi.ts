@@ -1,8 +1,8 @@
 /** 基米拉灯绳：从屏幕底部跳出来，咬住小鱼干往下一拽，拽到底时调用 onPull。 */
-import { prefersReducedMotion } from '$lib/effects/motion';
+// 图直接打包进代码，不用等网络，每次点都能出来
+import HOP from '$lib/assets/effects/jimi-hop.webp?inline';
+import FISH from '$lib/assets/effects/jimi-fish.webp?inline';
 
-const HOP = '/images/effects/jimi-hop.webp';
-const FISH = '/images/effects/jimi-fish.webp';
 const SCALE = 0.6;
 const FRAME = { w: 242 * SCALE, h: 231 * SCALE, cols: 8, rows: 2 };
 const MOUTH = { x: 181 * SCALE, y: 150 * SCALE };
@@ -10,24 +10,6 @@ const PULL = 46;
 
 let playing = false;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-let loading: Promise<HTMLImageElement[]> | null = null;
-
-/** 只加载一次；失败了下次再试。 */
-export function preloadJimi() {
-	loading ??= Promise.all(
-		[HOP, FISH].map(async (src) => {
-			const img = new Image();
-			img.src = src;
-			await img.decode();
-			return img;
-		})
-	).catch((e) => {
-		loading = null;
-		throw e;
-	});
-	return loading;
-}
 
 function layer(style: Partial<CSSStyleDeclaration>) {
 	const el = document.createElement('div');
@@ -39,7 +21,6 @@ function layer(style: Partial<CSSStyleDeclaration>) {
 
 export async function jimiPullsLamp(button: Element, onPull: () => void) {
 	if (playing) return;
-	if (prefersReducedMotion()) return onPull();
 	playing = true;
 
 	let pulled = false;
@@ -50,8 +31,6 @@ export async function jimiPullsLamp(button: Element, onPull: () => void) {
 	const layers: HTMLElement[] = [];
 
 	try {
-		await Promise.race([preloadJimi(), wait(1500).then(() => Promise.reject(new Error('slow')))]);
-
 		const rect = button.getBoundingClientRect();
 		const x = Math.round(rect.left + rect.width / 2);
 		const floor = document.querySelector('.music-player-bar')?.getBoundingClientRect().top ?? innerHeight;
@@ -125,8 +104,6 @@ export async function jimiPullsLamp(button: Element, onPull: () => void) {
 		await move(cat, [y(hidden), y(stand)], 220, 'cubic-bezier(0.3, 1.4, 0.6, 1)');
 		await wait(650);
 		await move(cat, [y(stand), y(hidden)], 200, 'ease-in');
-	} catch {
-		// 图片没加载出来就直接切换
 	} finally {
 		pull();
 		layers.forEach((el) => el.remove());

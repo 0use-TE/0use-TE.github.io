@@ -1,7 +1,6 @@
 import { tick } from 'svelte';
 import { get, writable } from 'svelte/store';
 import { browser } from '$app/environment';
-import { prefersReducedMotion } from '$lib/effects/motion';
 
 export type Theme = 'light' | 'dark';
 
@@ -28,9 +27,8 @@ let running: ViewTransition | null = null;
 /** 切换主题：深色从顶栏按钮处圆形铺开，切回浅色时再收回去。样式在 app.css。 */
 export function toggleTheme() {
 	const next: Theme = get(theme) === 'light' ? 'dark' : 'light';
-	const reduced = prefersReducedMotion();
 
-	if (!document.startViewTransition || reduced) {
+	if (!document.startViewTransition) {
 		theme.set(next);
 		return;
 	}

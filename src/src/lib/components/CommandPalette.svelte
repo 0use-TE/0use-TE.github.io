@@ -3,6 +3,7 @@
   import { onMount, tick } from 'svelte';
   import { allWorks, essays } from '$lib/data/profile';
   import { theme, toggleTheme } from '$lib/stores/theme';
+  import { jimiPullsLamp } from '$lib/effects/jimi';
   import cachedPosts from '$lib/data/blog-index.json';
   import type { BlogPost } from '$lib/types';
 
@@ -76,7 +77,11 @@
       subtitle: '切换网站配色主题',
       icon: $theme === 'dark' ? '☀️' : '🌙',
       keywords: 'theme dark light mode',
-      action: () => toggleTheme()
+      action: () => {
+        const button = document.querySelector('.theme-toggle');
+        if (button) jimiPullsLamp(button, toggleTheme);
+        else toggleTheme();
+      }
     },
     {
       id: 'action-ai',
