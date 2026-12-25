@@ -97,7 +97,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 0
+      "stars": null
     },
     {
       "name": "Crystal.Avalonia",
@@ -112,7 +112,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 40
+      "stars": null
     },
     {
       "name": "GOZA.Dock",
@@ -127,7 +127,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 16
+      "stars": null
     },
     {
       "name": "DotKernel",
@@ -143,7 +143,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 0
+      "stars": null
     },
     {
       "name": "Blazor.GoldenLayout",
@@ -158,7 +158,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 8
+      "stars": null
     },
     {
       "name": "OpenCopy",
@@ -173,7 +173,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 7
+      "stars": null
     },
     {
       "name": "GameCollections",
