@@ -253,3 +253,71 @@ pre code {
   padding: 0 !important;
   color: inherit !important;
 }
+
+/* 明暗切换：深色层以顶栏按钮为圆心铺开或收回，浅色层在圆边露出一圈紫光 */
+@property --theme-r {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 0px;
+}
+
+@keyframes theme-reveal {
+	from {
+		--theme-r: -70px;
+	}
+	to {
+		--theme-r: var(--theme-end);
+	}
+}
+
+/* 切换时关掉页面自身的颜色过渡，否则新画面里会残留旧颜色 */
+html[data-theme-switch] *,
+html[data-theme-switch] *::before,
+html[data-theme-switch] *::after {
+	transition: none !important;
+}
+
+html[data-theme-switch]::view-transition {
+	pointer-events: none;
+	animation: theme-reveal 600ms cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+html[data-theme-switch='light']::view-transition {
+	animation-direction: reverse;
+}
+
+html[data-theme-switch]::view-transition-group(root) {
+	animation: none;
+}
+
+html[data-theme-switch]::view-transition-image-pair(root) {
+	animation: none;
+	background: #8b5fd6;
+}
+
+html[data-theme-switch]::view-transition-old(root),
+html[data-theme-switch]::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+	opacity: 1;
+}
+
+html[data-theme-switch='dark']::view-transition-new(root),
+html[data-theme-switch='light']::view-transition-old(root) {
+	z-index: 2;
+	mask-image: radial-gradient(
+		circle at var(--theme-x) var(--theme-y),
+		#000 calc(var(--theme-r) - 1px),
+		transparent var(--theme-r)
+	);
+}
+
+html[data-theme-switch='dark']::view-transition-old(root),
+html[data-theme-switch='light']::view-transition-new(root) {
+	z-index: 1;
+	mask-image: radial-gradient(
+		circle at var(--theme-x) var(--theme-y),
+		rgb(0 0 0 / 0.35) var(--theme-r),
+		#000 calc(var(--theme-r) + 70px)
+	);
+}

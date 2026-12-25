@@ -1,9 +1,21 @@
 <script lang="ts">
   import { page } from '$app/stores';
   import { theme, toggleTheme } from '$lib/stores/theme';
+  import { prefersReducedMotion } from '$lib/effects/motion';
+  import { jimiPullsLamp, preloadJimi } from '$lib/effects/jimi';
 
   let isDark = $derived($theme === 'dark');
   let menuOpen = $state(false);
+
+  // 切回浅色时，等夜色收进按钮后月亮再转出来
+  function spinIn(_node: Element, { delay = 0 }: { delay?: number } = {}) {
+    const reduced = prefersReducedMotion();
+    return {
+      delay: reduced ? 0 : delay,
+      duration: reduced ? 0 : 350,
+      css: (t: number) => `transform: rotate(${(1 - t) * -120}deg) scale(${0.4 + t * 0.6}); opacity: ${t}`
+    };
+  }
 
   function toggleMenu() {
     menuOpen = !menuOpen;
@@ -53,17 +65,18 @@
     <button
       type="button"
       class="theme-toggle"
-      onclick={toggleTheme}
+      onclick={(e) => jimiPullsLamp(e.currentTarget, toggleTheme)}
+      onpointerenter={() => preloadJimi().catch(() => {})}
       aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
       title={isDark ? '切换到浅色模式' : '切换到深色模式'}
     >
       {#if isDark}
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg in:spinIn={{ delay: 80 }} viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
       {:else}
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg in:spinIn={{ delay: 420 }} viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       {/if}
