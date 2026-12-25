@@ -45,7 +45,7 @@
   let showResults = $state(false);
   let selectedPost = $state<BlogPost | null>(null);
 
-  let recentPosts = $derived(allPosts.slice(0, 7));
+  let recentPosts = $derived(allPosts.slice(0, 8));
 
   async function loadPosts() {
     try {
@@ -709,6 +709,8 @@
 
   /* 最近文章列表 */
   .post-list {
+    flex: 1;
+    justify-content: space-between;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -852,6 +854,7 @@
 
   /* 作品 2x2 */
   .works-mini-grid {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
