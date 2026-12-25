@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-25",
   "format": "ouse-profile",
   "urls": {
     "markdown": "https://0use.net/api/me.md",
@@ -112,7 +112,7 @@
         "MIT"
       ],
       "platform": "github",
-      "stars": 39
+      "stars": 40
     },
     {
       "name": "GOZA.Dock",
@@ -187,6 +187,420 @@
       ],
       "platform": "gitee",
       "stars": null
+    }
+  ],
+  "works": [
+    {
+      "name": "栖点 · Perch",
+      "label": "桌面效率岛 · Avalonia / .NET",
+      "description": "常驻屏幕顶部的效率岛，集成音乐控制、番茄钟、待办、笔记、天气、文件中转与 AI 助手。",
+      "url": "https://0use.net/Perch/",
+      "repo": "https://github.com/0use-TE/Perch"
+    },
+    {
+      "name": "有宠相簿 · OusePet",
+      "label": "自托管宠物相簿 · NAS / Docker",
+      "description": "为猫咪和刺猬准备的自托管相簿，本地识别照片与视频中的宠物并整理专属档案。",
+      "url": "https://0use.net/OusePet/",
+      "repo": "https://github.com/0use-TE/OusePet"
+    },
+    {
+      "name": "OusePocket",
+      "label": "口袋设备系统 · ESP32-P4",
+      "description": "运行在 ESP32-P4 上的轻量多媒体应用框架，原生 LVGL 桌面与 JSON+JS 独立应用。",
+      "url": "https://0use.net/OusePocket/",
+      "repo": "https://github.com/0use-TE/OusePocket"
+    },
+    {
+      "name": "KodoLauncher",
+      "label": "Android 启动器",
+      "description": "终端原生 Android 启动器，用指令直达应用，用 HUD 一眼查看系统状态与天气。",
+      "url": "https://kodolauncher.com"
+    },
+    {
+      "name": "尊不住了 · BrakeLord",
+      "label": "网页游戏 · 讽刺作品",
+      "description": "以尊界为题材的讽刺驾驶小游戏，支持单人挑战与同屏对战。",
+      "url": "https://0use.net/BrakeLord/",
+      "repo": "https://github.com/wuxi-game-dev/BrakeLord"
+    },
+    {
+      "name": "ReSerialSync",
+      "label": "串口调试工具 · Windows / Linux",
+      "description": "基于 Avalonia 与 .NET 的多串口调试工具，支持文本/HEX 收发、停靠布局与 AI 助手。",
+      "url": "https://github.com/0use-TE/ReSerialSync",
+      "repo": "https://github.com/0use-TE/ReSerialSync"
+    },
+    {
+      "name": "勇者协会",
+      "label": "网页游戏 · 像素动作",
+      "description": "老派西幻像素动作游戏。封印破裂，一块英灵石落到了刚来登记的 F 级见习剑士面前。",
+      "url": "https://0use.net/HeroGuild/",
+      "repo": "https://github.com/0use-TE/HeroGuild"
+    },
+    {
+      "name": "月渡 · 归灯",
+      "label": "网页游戏 · 双人合作解谜",
+      "description": "狐狸烬和月兔汐捡到一盏没寄出去的河灯，要赶在天亮前把信送到对岸。可以同屏双人，也可以一个人切换角色。",
+      "url": "https://0use.net/moon-ferry/",
+      "repo": "https://github.com/0use-TE/moon-ferry"
+    },
+    {
+      "name": "烬刃",
+      "label": "网页游戏 · 3D 格斗",
+      "description": "用 Three.js 做的 3D 格斗，可以打人机，也可以同一台电脑双人对战。",
+      "url": "https://0use.net/ashen-blade/",
+      "repo": "https://github.com/0use-TE/ashen-blade"
+    },
+    {
+      "name": "基米桌宠",
+      "label": "小玩具 · 像素猫",
+      "description": "用我家猫基米做的桌宠，住在一个小桌面上。点它、拎它、喂它、逗它，右键打开菜单。",
+      "url": "https://0use.net/jimi-pet/",
+      "repo": "https://github.com/0use-TE/jimi-pet"
+    },
+    {
+      "name": "漂流瓶",
+      "label": "小玩具 · 匿名纸条",
+      "description": "写一张纸条装进瓶子扔进海里，再捞起陌生人的瓶子。可以回信，对话只有你们两个人能看到。",
+      "url": "https://0use.net/drift-bottle/",
+      "repo": "https://github.com/0use-TE/drift-bottle"
+    },
+    {
+      "name": "像素墙",
+      "label": "小玩具 · 多人画布",
+      "description": "大家共用的 256×256 画布，每人每 20 秒放一格，一起慢慢拼出一幅画。",
+      "url": "https://0use.net/pixel-wall/",
+      "repo": "https://github.com/0use-TE/pixel-wall"
+    },
+    {
+      "name": "一闪 · ISSEN",
+      "label": "离线游戏 · 双人对决",
+      "description": "月下芒原，两名剑客共用一个键盘，先赢三局者胜。下载一个 HTML 文件就能离线玩。",
+      "url": "https://github.com/0use-TE/issen",
+      "repo": "https://github.com/0use-TE/issen"
+    },
+    {
+      "name": "我们的小岛",
+      "label": "像素沙盒 · 可联机",
+      "description": "遭遇暴风雨后在小岛上醒来，采集、种植、建造、探索。需要自己启动服务端，可以和朋友联机。",
+      "url": "https://github.com/0use-TE/island2d",
+      "repo": "https://github.com/0use-TE/island2d"
+    },
+    {
+      "name": "我对未来的一点看法",
+      "label": "随笔 · AI 预测",
+      "description": "我猜 2028 到 2029 年就能实现 AGI，以后绝大多数人都不用上班。写了我为什么这么想，以及现在该做点什么。",
+      "url": "https://0use.net/agi-era/",
+      "repo": "https://github.com/0use-TE/agi-era"
+    },
+    {
+      "name": "潜入水面之下",
+      "label": "网页长文 · 精神分析",
+      "description": "一边学弗洛伊德的精神分析，一边试着理解自己。画了张人生水深图，也把当年被写进心里的念头用 C# 一行一行重构掉。",
+      "url": "https://0use.net/freud-dive/",
+      "repo": "https://github.com/0use-TE/freud-dive"
+    },
+    {
+      "name": "我是怎么把脸救回来的",
+      "label": "生活笔记",
+      "description": "一个写代码的人的护肤笔记：每天怎么弄、实际在用什么、别抠，以及把折腾脸的时间还给自己。",
+      "url": "https://0use.net/skin-journey/",
+      "repo": "https://github.com/0use-TE/skin-journey"
+    },
+    {
+      "name": "Reverse Ports",
+      "label": "VS Code · SSH",
+      "description": "在 VS Code 底部面板管理 SSH 反向端口转发，让远程设备访问本机服务。支持独立编辑远程与本机端口、一键打开代理终端、自动注入代理变量，并提供中英文界面。",
+      "url": "https://marketplace.visualstudio.com/items?itemName=0use-TE.reverse-ports",
+      "repo": "https://github.com/0use-TE/reverse-ports"
+    },
+    {
+      "name": "Crystal.Avalonia",
+      "label": "Avalonia · C#",
+      "description": "Avalonia 应用的轻量基础设施层：模块化架构、依赖注入、View/ViewModel 注册，AOT 友好，可与任意 MVVM 框架配合使用。",
+      "url": "https://0use.net/Crystal.Avalonia/",
+      "repo": "https://github.com/0use-TE/Crystal.Avalonia"
+    },
+    {
+      "name": "GOZA.Dock",
+      "label": "Avalonia · Dock",
+      "description": "Avalonia 轻量停靠布局库，通过 Grid + DockRegion + DockSplitter 组合面板，支持桌面与 WebAssembly 演示。",
+      "url": "https://0use.net/GOZA.Dock/",
+      "repo": "https://github.com/0use-TE/GOZA.Dock"
+    },
+    {
+      "name": "DotKernel",
+      "label": "Avalonia · AI",
+      "description": "轻量级、Native AOT 友好的 .NET AI 内核：属性注册插件 / 提示词 / 过滤器，流式调用与工具审批管线，适合 Avalonia（桌面 + WASM）等裁剪友好场景，可作为 Semantic Kernel 的更简替代。",
+      "url": "https://0use.net/DotKernel/",
+      "repo": "https://github.com/0use-TE/DotKernel"
+    },
+    {
+      "name": "Blazor.GoldenLayout",
+      "label": "Blazor · GoldenLayout",
+      "description": "GoldenLayout.js 的 Blazor 封装，在 Blazor 项目中实现可拖拽、IDE 风格的分栏布局，支持声明式与代码配置。",
+      "url": "https://0use.net/Blazor.GoldenLayout/",
+      "repo": "https://github.com/0use-TE/Blazor.GoldenLayout"
+    },
+    {
+      "name": "OpenCopy",
+      "label": "Windows · .NET",
+      "description": "Windows 便携工具：在禁止粘贴的网页或软件中，通过模拟键盘输入将剪贴板内容逐字打入目标窗口，支持自定义全局快捷键。",
+      "url": "https://github.com/0use-TE/OpenCopy",
+      "repo": "https://github.com/0use-TE/OpenCopy"
+    },
+    {
+      "name": "GameCollections",
+      "label": "游戏 · 合集",
+      "description": "游戏合集与相关资源整理，持续更新中。",
+      "url": "https://gitee.com/ouse-TE/GameCollections",
+      "repo": "https://gitee.com/ouse-TE/GameCollections"
+    },
+    {
+      "name": "Nestune",
+      "label": "音乐空间 · 多端",
+      "description": "可以和朋友一起听歌、也可以一起画画的音乐空间。",
+      "url": "https://0use.net/Nestune/",
+      "repo": "https://github.com/0use-TE/Nestune"
+    },
+    {
+      "name": "SolderBox",
+      "label": "库存管理 · Tauri / PWA",
+      "description": "本地优先的焊接装备与电子元器件库存管理工具，数据都存在自己电脑里。",
+      "url": "https://0use.net/SolderBox/",
+      "repo": "https://github.com/0use-TE/SolderBox"
+    },
+    {
+      "name": "ClearWall",
+      "label": "Windows 工具 · Rust",
+      "description": "极简的 Windows 防火墙管理工具，直接读写系统自带的防火墙规则，不装驱动。",
+      "url": "https://0use.net/ClearWall/",
+      "repo": "https://github.com/0use-TE/ClearWall"
+    },
+    {
+      "name": "一隧 · OneTunnel",
+      "label": "Android 应用",
+      "description": "一个安卓 App，统一连接 Clash、WireGuard 和 Tailscale。",
+      "url": "https://0use.net/OneTunnel/",
+      "repo": "https://github.com/0use-TE/OneTunnel"
+    },
+    {
+      "name": "chip-tour",
+      "label": "嵌入式入门 · 3D 图解",
+      "description": "代码交给 AI 写，芯片、电路、板子你得看得懂。用 3D 和动画把一块开发板拆开讲明白。",
+      "url": "https://0use.net/chip-tour/",
+      "repo": "https://github.com/0use-TE/chip-tour"
+    },
+    {
+      "name": "点亮 ESP32",
+      "label": "嵌入式 · 3D 动画",
+      "description": "ESP32 开发板的 3D 动画：拆解组装、烧录启动，最后点亮那颗蓝色 LED。",
+      "url": "https://0use.net/light-up-esp32/",
+      "repo": "https://github.com/0use-TE/light-up-esp32"
+    },
+    {
+      "name": "Pinpedia",
+      "label": "单片机引脚百科",
+      "description": "交互式 MCU 引脚图，讲清楚每个引脚能干什么，以及怎么接线。",
+      "url": "https://0use.net/pinpedia/",
+      "repo": "https://github.com/0use-TE/pinpedia"
+    },
+    {
+      "name": "PCB 元件清单",
+      "label": "电子元件速查",
+      "description": "日常画板常用元件的规格和用途，可以勾选需要的条目并记录数量。",
+      "url": "https://0use.net/PCB-Parts/",
+      "repo": "https://github.com/0use-TE/PCB-Parts"
+    },
+    {
+      "name": "ESP32P4USBCam",
+      "label": "ESP32-P4 · 图传",
+      "description": "把 USB 摄像头的画面经以太网推送出来，约 20fps。",
+      "url": "https://0use.net/ESP32P4USBCam/",
+      "repo": "https://github.com/0use-TE/ESP32P4USBCam"
+    },
+    {
+      "name": "ControlLab",
+      "label": "PID 仿真 · Avalonia",
+      "description": "用 ESP32 调节加热功率的恒温箱 PID 控制仿真，完全由 GPT 做的。",
+      "url": "https://0use.net/GPTShit/",
+      "repo": "https://github.com/0use-TE/GPTShit"
+    },
+    {
+      "name": "从句子开始",
+      "label": "英语读写练习",
+      "description": "给中文初学者的英语语法与读写练习，有双语例句、互动练习和语法地图。",
+      "url": "https://0use.net/EnglishLearn/",
+      "repo": "https://github.com/0use-TE/EnglishLearn"
+    },
+    {
+      "name": "史纲 · 时序",
+      "label": "考研政治复习",
+      "description": "中国近现代史交互时间轴：重要事件、历史意义、易错辨析和判断自测。",
+      "url": "https://0use.net/ModernChineseHistory/",
+      "repo": "https://github.com/0use-TE/ModernChineseHistory"
+    },
+    {
+      "name": "Recallix",
+      "label": "考研背单词",
+      "description": "用主动回忆和艾宾浩斯遗忘曲线背考研单词的网页应用。",
+      "url": "https://github.com/0use-TE/Recallix",
+      "repo": "https://github.com/0use-TE/Recallix"
+    },
+    {
+      "name": "墨页",
+      "label": "Android 应用 · Markdown",
+      "description": "安卓上的 Markdown 应用，支持键盘访问键和明暗主题。",
+      "url": "https://github.com/0use-TE/inkstone-md",
+      "repo": "https://github.com/0use-TE/inkstone-md"
+    },
+    {
+      "name": "OuseCode",
+      "label": "Android 应用 · AI 编程",
+      "description": "在安卓上独立运行 OpenCode，内置 Ubuntu 环境，不需要 Termux 或 Root。",
+      "url": "https://github.com/0use-TE/OuseCode",
+      "repo": "https://github.com/0use-TE/OuseCode"
+    },
+    {
+      "name": "OuseDeskKeys",
+      "label": "Android 工具 · 快捷键",
+      "description": "给联想平板工作台模式用的键盘快捷键：切换任务栏应用、最小化窗口、截图。",
+      "url": "https://github.com/0use-TE/OuseDeskKeys",
+      "repo": "https://github.com/0use-TE/OuseDeskKeys"
+    },
+    {
+      "name": "OuseKeyTester",
+      "label": "Android 工具 · 按键测试",
+      "description": "看清每一次按键：大字显示键码和扫描码，并记录本地日志。",
+      "url": "https://0use.net/OuseKeyTester/",
+      "repo": "https://github.com/0use-TE/OuseKeyTester"
+    },
+    {
+      "name": "android-compose-ubuntu-arm64",
+      "label": "构建脚本 · ARM64",
+      "description": "在 Ubuntu ARM64 上直接构建 Compose APK，不用 Android Studio 和 Docker。",
+      "url": "https://github.com/0use-TE/android-compose-ubuntu-arm64",
+      "repo": "https://github.com/0use-TE/android-compose-ubuntu-arm64"
+    },
+    {
+      "name": "OuseCraftHub",
+      "label": "Windows 启动器 · Tauri",
+      "description": "OuseCraft 的 Windows 启动器。",
+      "url": "https://github.com/0use-TE/OuseCraftHub",
+      "repo": "https://github.com/0use-TE/OuseCraftHub"
+    },
+    {
+      "name": "Codex Multi Launcher",
+      "label": "Windows 工具 · Tauri 移植版",
+      "description": "同时开多个互相隔离的 Codex 窗口，由上游的 Electron 版移植到 Tauri 2。",
+      "url": "https://github.com/0use-TE/codex-multi-launcher-tauri",
+      "repo": "https://github.com/0use-TE/codex-multi-launcher-tauri"
+    },
+    {
+      "name": "UnityTheme.Avalonia",
+      "label": "Avalonia 主题",
+      "description": "长得像 Unity 编辑器的 Avalonia 主题：深色、紧凑、高密度。",
+      "url": "https://0use.net/UnityTheme.Avalonia/",
+      "repo": "https://github.com/0use-TE/UnityTheme.Avalonia"
+    },
+    {
+      "name": "FloatPanel.Avalonia",
+      "label": "Avalonia 布局",
+      "description": "类似 Flex 的 Avalonia 布局控件，可以在浏览器里边调边看。",
+      "url": "https://0use.net/FloatPanel.Avalonia/",
+      "repo": "https://github.com/0use-TE/FloatPanel.Avalonia"
+    },
+    {
+      "name": "Godonia",
+      "label": "Godot 4 · Avalonia",
+      "description": "在 Godot 4 里嵌入 Avalonia 界面的桥接库。",
+      "url": "https://github.com/0use-TE/Godonia",
+      "repo": "https://github.com/0use-TE/Godonia"
+    },
+    {
+      "name": "Ouse.Godot.DependencyInjection",
+      "label": "Godot 4 · 依赖注入",
+      "description": "给 Godot 4 (.NET) 用的场景树级联依赖注入。",
+      "url": "https://0use.net/GodotDI/",
+      "repo": "https://github.com/0use-TE/GodotDI"
+    },
+    {
+      "name": "Ouse.Diagnostics",
+      "label": "Avalonia · AI 调试",
+      "description": "在运行中的 Avalonia 窗口里点一下控件，AI 就知道你说的是哪一个。",
+      "url": "https://0use.net/Ouse.Diagnostics/",
+      "repo": "https://github.com/0use-TE/Ouse.Diagnostics"
+    },
+    {
+      "name": "TwinEngine",
+      "label": "Avalonia · 3D 控件",
+      "description": "基于 Avalonia 的跨平台 3D 控件，这里是它的网页演示。",
+      "url": "https://0use.net/TwinEngineWebDemo/",
+      "repo": "https://github.com/0use-TE/TwinEngineWebDemo"
+    },
+    {
+      "name": "SerialSync",
+      "label": "串口调试 · Blazor Hybrid",
+      "description": "用 Blazor Hybrid 做的串口调试工具，ReSerialSync 的前身。",
+      "url": "https://github.com/0use-TE/SerialSync",
+      "repo": "https://github.com/0use-TE/SerialSync"
+    },
+    {
+      "name": "SimpleShare",
+      "label": "文件传输 · Blazor Server",
+      "description": "简单的文件中转工具，能限制总大小和单次上传大小。",
+      "url": "https://github.com/0use-TE/ShareFileForSimple",
+      "repo": "https://github.com/0use-TE/ShareFileForSimple"
+    },
+    {
+      "name": "ElevatorSimulationer",
+      "label": "模拟程序",
+      "description": "电梯模拟程序。",
+      "url": "https://0use.net/ElevatorSimulationer/",
+      "repo": "https://github.com/0use-TE/ElevatorSimulationer"
+    },
+    {
+      "name": "BlazorServerWithIdentityTemplate",
+      "label": ".NET 项目模板",
+      "description": "带登录认证、EF Core 和 MudBlazor 的 Blazor Server 项目模板。",
+      "url": "https://github.com/0use-TE/BlazorServerWithIdentityTemplate",
+      "repo": "https://github.com/0use-TE/BlazorServerWithIdentityTemplate"
+    },
+    {
+      "name": "PrismAvaloniaWithMSDITemplate",
+      "label": ".NET 项目模板",
+      "description": "接入微软依赖注入的 Prism + Avalonia 项目模板。",
+      "url": "https://github.com/0use-TE/PrismAvaloniaWithMSDITempalte",
+      "repo": "https://github.com/0use-TE/PrismAvaloniaWithMSDITempalte"
+    },
+    {
+      "name": "0use学习革命网",
+      "label": "个人网站 · 红色门户版",
+      "description": "本站的红色政府门户风格版本，三栏首页、公文式列表。",
+      "url": "https://0use.net/redweb/",
+      "repo": "https://github.com/0use-TE/redweb"
+    },
+    {
+      "name": "小乖",
+      "label": "宠物主页",
+      "description": "非洲迷你刺猬小乖的主页。",
+      "url": "https://0use.net/xiaoguai/",
+      "repo": "https://github.com/0use-TE/xiaoguai"
+    },
+    {
+      "name": "户晨风选集",
+      "label": "资料整理 · 文字稿",
+      "description": "户晨风 2023 到 2025 年的直播文字稿，做成了可以翻阅的网页。文字稿来自 Olcmyk/HuChenFeng。",
+      "url": "https://0use.net/HuChenFeng/",
+      "repo": "https://github.com/0use-TE/HuChenFeng"
+    },
+    {
+      "name": "孟子涵 · 相关材料汇编",
+      "label": "资料整理 · 转载",
+      "description": "整理留存此前公开的孟子涵相关材料，文中的“我”均指原作者。内容未经独立核实，转载不代表认同。",
+      "url": "https://0use.net/Cyber-Museum-Zihan-Meng/",
+      "repo": "https://github.com/0use-TE/Cyber-Museum-Zihan-Meng"
     }
   ],
   "timeline": [

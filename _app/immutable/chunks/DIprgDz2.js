@@ -1,1 +1,0 @@
-import{E as y,F as u,H as _,G as o,h as t,I as g,J as i,K as l,M as d,N as p,O as m}from"./BWbIRSW0.js";function F(n,r){let s=null,E=t;var a;if(t){s=p;for(var e=m(document.head);e!==null&&(e.nodeType!==g||e.data!==n);)e=i(e);if(e===null)l(!1);else{var f=i(e);e.remove(),d(f)}}t||(a=document.head.appendChild(y()));try{u(()=>r(a),_|o)}finally{E&&(l(!0),d(s))}}export{F as h};
