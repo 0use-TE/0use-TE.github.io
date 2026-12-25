@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import { theme, toggleTheme } from '$lib/stores/theme';
   import { prefersReducedMotion } from '$lib/effects/motion';
@@ -6,6 +7,11 @@
 
   let isDark = $derived($theme === 'dark');
   let menuOpen = $state(false);
+
+  // 先把基米的图备好，第一次点切换时就能出来
+  onMount(() => {
+    if (!prefersReducedMotion()) preloadJimi().catch(() => {});
+  });
 
   // 切回浅色时，等夜色收进按钮后月亮再转出来
   function spinIn(_node: Element, { delay = 0 }: { delay?: number } = {}) {
@@ -66,7 +72,6 @@
       type="button"
       class="theme-toggle"
       onclick={(e) => jimiPullsLamp(e.currentTarget, toggleTheme)}
-      onpointerenter={() => preloadJimi().catch(() => {})}
       aria-label={isDark ? '切换到浅色模式' : '切换到深色模式'}
       title={isDark ? '切换到浅色模式' : '切换到深色模式'}
     >

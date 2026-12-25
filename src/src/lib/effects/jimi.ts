@@ -11,14 +11,22 @@ const PULL = 46;
 let playing = false;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+let loading: Promise<HTMLImageElement[]> | null = null;
+
+/** 只加载一次；失败了下次再试。 */
 export function preloadJimi() {
-	return Promise.all(
-		[HOP, FISH].map((src) => {
+	loading ??= Promise.all(
+		[HOP, FISH].map(async (src) => {
 			const img = new Image();
 			img.src = src;
-			return img.decode();
+			await img.decode();
+			return img;
 		})
-	);
+	).catch((e) => {
+		loading = null;
+		throw e;
+	});
+	return loading;
 }
 
 function layer(style: Partial<CSSStyleDeclaration>) {
