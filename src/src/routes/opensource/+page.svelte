@@ -1,6 +1,9 @@
 <script lang="ts">
-  import { allWorks } from '$lib/data/profile';
+  import { allWorks, workCategories, type WorkCategory } from '$lib/data/profile';
   import githubStars from '$lib/data/github-stars.json';
+
+  let selected = $state<WorkCategory | null>(null);
+  let works = $derived(selected ? allWorks.filter((w) => w.category === selected) : allWorks);
 
   function getStars(repo?: string): number | null {
     const key = repo?.replace('https://github.com/', '');
@@ -15,13 +18,24 @@
 </svelte:head>
 
 <div class="works-page">
-  <h1 class="title">Ouse 的作品</h1>
-  <p class="subtitle">做过的、整理过的都在这里，一共 {allWorks.length} 个</p>
+  <h1 class="title">作品</h1>
 
-  <div class="divider"></div>
+  <div class="filter-bar" role="group" aria-label="作品分类">
+    {#each [null, ...workCategories] as category}
+      <button
+        type="button"
+        class="filter-pill"
+        class:active={selected === category}
+        aria-pressed={selected === category}
+        onclick={() => (selected = category)}
+      >
+        {category ?? '全部'}
+      </button>
+    {/each}
+  </div>
 
   <div class="work-grid">
-    {#each allWorks as work (work.url)}
+    {#each works as work (work.url)}
       {@const stars = getStars(work.repo)}
       <article class="work-card">
         <a
@@ -63,6 +77,54 @@
 </div>
 
 <style>
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 2rem;
+  }
+
+  .filter-pill {
+    padding: 0.42rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid rgba(108, 69, 168, 0.25);
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-pill:hover {
+    border-color: #6c45a8;
+    color: #6c45a8;
+  }
+
+  .filter-pill.active {
+    background: #6c45a8;
+    border-color: #6c45a8;
+    color: #fff;
+  }
+
+  :global([data-theme='dark']) .filter-pill {
+    background: #282828;
+    border-color: rgba(157, 133, 202, 0.3);
+    color: #ccc;
+  }
+
+  :global([data-theme='dark']) .filter-pill:hover {
+    border-color: #9d85ca;
+    color: #c3afdd;
+  }
+
+  :global([data-theme='dark']) .filter-pill.active {
+    background: #6c45a8;
+    border-color: #6c45a8;
+    color: #fff;
+  }
+
   .works-page {
     max-width: 960px;
     margin: 0 auto;
@@ -79,29 +141,6 @@
 
   :global([data-theme='dark']) .title {
     color: #fff;
-  }
-
-  .subtitle {
-    text-align: center;
-    color: #666;
-    margin: 0.5rem 0 0;
-    font-size: 0.95rem;
-  }
-
-  :global([data-theme='dark']) .subtitle {
-    color: #aaa;
-  }
-
-  .divider {
-    width: 50%;
-    max-width: 320px;
-    height: 1px;
-    background: rgba(0, 0, 0, 0.15);
-    margin: 1.5rem auto 2rem;
-  }
-
-  :global([data-theme='dark']) .divider {
-    background: rgba(255, 255, 255, 0.15);
   }
 
   .work-grid {

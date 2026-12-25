@@ -5,8 +5,12 @@ export const SITE_URL = 'https://0use.net';
 export const BLOG_BASE_URL = `${SITE_URL}/OuseBlog`;
 export const BLOG_INDEX_URL = `${BLOG_BASE_URL}/index.json`;
 
+export const workCategories = ['应用', '游戏', '开发库', '嵌入式', '网页', '阅读'] as const;
+export type WorkCategory = (typeof workCategories)[number];
+
 export interface OpenSourceProject {
 	name: string;
+	category: WorkCategory;
 	description: string;
 	url: string;
 	githubRepo?: string;
@@ -34,6 +38,7 @@ export interface InteractiveEssay {
 
 export interface WorkItem {
 	name: string;
+	category: WorkCategory;
 	label: string;
 	description: string;
 	url: string;
@@ -197,6 +202,7 @@ export const certs = ['软件设计师', '软件考试程序员', '计算机二�
 export const projects: OpenSourceProject[] = [
 	{
 		name: 'Reverse Ports',
+		category: '应用',
 		description:
 			'在 VS Code 底部面板管理 SSH 反向端口转发，让远程设备访问本机服务。支持独立编辑远程与本机端口、一键打开代理终端、自动注入代理变量，并提供中英文界面。',
 		url: 'https://github.com/0use-TE/reverse-ports',
@@ -209,6 +215,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'Crystal.Avalonia',
+		category: '开发库',
 		description:
 			'Avalonia 应用的轻量基础设施层：模块化架构、依赖注入、View/ViewModel 注册，AOT 友好，可与任意 MVVM 框架配合使用。',
 		url: 'https://github.com/0use-TE/Crystal.Avalonia',
@@ -220,6 +227,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'GOZA.Dock',
+		category: '开发库',
 		description:
 			'Avalonia 轻量停靠布局库，通过 Grid + DockRegion + DockSplitter 组合面板，支持桌面与 WebAssembly 演示。',
 		url: 'https://github.com/0use-TE/GOZA.Dock',
@@ -232,6 +240,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'DotKernel',
+		category: '开发库',
 		description:
 			'轻量级、Native AOT 友好的 .NET AI 内核：属性注册插件 / 提示词 / 过滤器，流式调用与工具审批管线，适合 Avalonia（桌面 + WASM）等裁剪友好场景，可作为 Semantic Kernel 的更简替代。',
 		url: 'https://github.com/0use-TE/DotKernel',
@@ -244,6 +253,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'Blazor.GoldenLayout',
+		category: '开发库',
 		description:
 			'GoldenLayout.js 的 Blazor 封装，在 Blazor 项目中实现可拖拽、IDE 风格的分栏布局，支持声明式与代码配置。',
 		url: 'https://github.com/0use-TE/Blazor.GoldenLayout',
@@ -255,6 +265,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'OpenCopy',
+		category: '应用',
 		description:
 			'Windows 便携工具：在禁止粘贴的网页或软件中，通过模拟键盘输入将剪贴板内容逐字打入目标窗口，支持自定义全局快捷键。',
 		url: 'https://github.com/0use-TE/OpenCopy',
@@ -265,6 +276,7 @@ export const projects: OpenSourceProject[] = [
 	},
 	{
 		name: 'GameCollections',
+		category: '游戏',
 		description: '游戏合集与相关资源整理，持续更新中。',
 		url: 'https://gitee.com/ouse-TE/GameCollections',
 		image: '/images/opensource/game-collections.png',
@@ -321,6 +333,7 @@ export const essays: InteractiveEssay[] = [
 export const products: WorkItem[] = [
 	{
 		name: '栖点 · Perch',
+		category: '应用',
 		image: '/images/products/perch.png',
 		label: '桌面效率岛 · Avalonia / .NET',
 		description: '常驻屏幕顶部的效率岛，集成音乐控制、番茄钟、待办、笔记、天气、文件中转与 AI 助手。',
@@ -329,6 +342,7 @@ export const products: WorkItem[] = [
 	},
 	{
 		name: '有宠相簿 · OusePet',
+		category: '应用',
 		image: '/images/products/ousepet.webp',
 		label: '自托管宠物相簿 · NAS / Docker',
 		description: '为猫咪和刺猬准备的自托管相簿，本地识别照片与视频中的宠物并整理专属档案。',
@@ -337,6 +351,7 @@ export const products: WorkItem[] = [
 	},
 	{
 		name: 'OusePocket',
+		category: '嵌入式',
 		image: '/images/products/ousepocket.jpg',
 		imageFit: 'contain',
 		label: '口袋设备系统 · ESP32-P4',
@@ -346,6 +361,7 @@ export const products: WorkItem[] = [
 	},
 	{
 		name: 'KodoLauncher',
+		category: '应用',
 		image: '/images/products/kodo-home.jpg',
 		imageFit: 'contain',
 		label: 'Android 启动器',
@@ -354,6 +370,7 @@ export const products: WorkItem[] = [
 	},
 	{
 		name: '尊不住了 · BrakeLord',
+		category: '游戏',
 		image: '/images/products/brakelord.png',
 		cta: '开始游戏',
 		label: '网页游戏 · 讽刺作品',
@@ -363,6 +380,7 @@ export const products: WorkItem[] = [
 	},
 	{
 		name: 'ReSerialSync',
+		category: '应用',
 		image: '/images/products/reserialsync.png',
 		label: '串口调试工具 · Windows / Linux',
 		description: '基于 Avalonia 与 .NET 的多串口调试工具，支持文本/HEX 收发、停靠布局与 AI 助手。',
@@ -474,6 +492,7 @@ export const playItems: PlayItem[] = [
 export const moreWorks: WorkItem[] = [
 	{
 		name: 'Nestune',
+		category: '应用',
 		label: '音乐空间 · 多端',
 		description: '可以和朋友一起听歌、也可以一起画画的音乐空间。',
 		url: 'https://0use.net/Nestune/',
@@ -482,6 +501,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'SolderBox',
+		category: '应用',
 		label: '库存管理 · Tauri / PWA',
 		description: '本地优先的焊接装备与电子元器件库存管理工具，数据都存在自己电脑里。',
 		url: 'https://0use.net/SolderBox/',
@@ -490,6 +510,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'ClearWall',
+		category: '应用',
 		label: 'Windows 工具 · Rust',
 		description: '极简的 Windows 防火墙管理工具，直接读写系统自带的防火墙规则，不装驱动。',
 		url: 'https://0use.net/ClearWall/',
@@ -498,6 +519,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '一隧 · OneTunnel',
+		category: '应用',
 		label: 'Android 应用',
 		description: '一个安卓 App，统一连接 Clash、WireGuard 和 Tailscale。',
 		url: 'https://0use.net/OneTunnel/',
@@ -506,6 +528,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'chip-tour',
+		category: '嵌入式',
 		label: '嵌入式入门 · 3D 图解',
 		description: '代码交给 AI 写，芯片、电路、板子你得看得懂。用 3D 和动画把一块开发板拆开讲明白。',
 		url: 'https://0use.net/chip-tour/',
@@ -514,6 +537,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '点亮 ESP32',
+		category: '嵌入式',
 		label: '嵌入式 · 3D 动画',
 		description: 'ESP32 开发板的 3D 动画：拆解组装、烧录启动，最后点亮那颗蓝色 LED。',
 		url: 'https://0use.net/light-up-esp32/',
@@ -522,6 +546,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Pinpedia',
+		category: '嵌入式',
 		label: '单片机引脚百科',
 		description: '交互式 MCU 引脚图，讲清楚每个引脚能干什么，以及怎么接线。',
 		url: 'https://0use.net/pinpedia/',
@@ -530,6 +555,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'PCB 元件清单',
+		category: '嵌入式',
 		label: '电子元件速查',
 		description: '日常画板常用元件的规格和用途，可以勾选需要的条目并记录数量。',
 		url: 'https://0use.net/PCB-Parts/',
@@ -538,6 +564,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'ESP32P4USBCam',
+		category: '嵌入式',
 		label: 'ESP32-P4 · 图传',
 		description: '把 USB 摄像头的画面经以太网推送出来，约 20fps。',
 		url: 'https://0use.net/ESP32P4USBCam/',
@@ -546,6 +573,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'ControlLab',
+		category: '嵌入式',
 		label: 'PID 仿真 · Avalonia',
 		description: '用 ESP32 调节加热功率的恒温箱 PID 控制仿真，完全由 GPT 做的。',
 		url: 'https://0use.net/GPTShit/',
@@ -554,6 +582,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '从句子开始',
+		category: '网页',
 		label: '英语读写练习',
 		description: '给中文初学者的英语语法与读写练习，有双语例句、互动练习和语法地图。',
 		url: 'https://0use.net/EnglishLearn/',
@@ -561,6 +590,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '史纲 · 时序',
+		category: '网页',
 		label: '考研政治复习',
 		description: '中国近现代史交互时间轴：重要事件、历史意义、易错辨析和判断自测。',
 		url: 'https://0use.net/ModernChineseHistory/',
@@ -569,6 +599,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Recallix',
+		category: '应用',
 		label: '考研背单词',
 		description: '用主动回忆和艾宾浩斯遗忘曲线背考研单词的网页应用。',
 		url: 'https://github.com/0use-TE/Recallix',
@@ -576,6 +607,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '墨页',
+		category: '应用',
 		label: 'Android 应用 · Markdown',
 		description: '安卓上的 Markdown 应用，支持键盘访问键和明暗主题。',
 		url: 'https://github.com/0use-TE/inkstone-md',
@@ -583,6 +615,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'OuseCode',
+		category: '应用',
 		label: 'Android 应用 · AI 编程',
 		description: '在安卓上独立运行 OpenCode，内置 Ubuntu 环境，不需要 Termux 或 Root。',
 		url: 'https://github.com/0use-TE/OuseCode',
@@ -590,6 +623,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'OuseDeskKeys',
+		category: '应用',
 		label: 'Android 工具 · 快捷键',
 		description: '给联想平板工作台模式用的键盘快捷键：切换任务栏应用、最小化窗口、截图。',
 		url: 'https://github.com/0use-TE/OuseDeskKeys',
@@ -597,6 +631,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'OuseKeyTester',
+		category: '应用',
 		label: 'Android 工具 · 按键测试',
 		description: '看清每一次按键：大字显示键码和扫描码，并记录本地日志。',
 		url: 'https://0use.net/OuseKeyTester/',
@@ -605,6 +640,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'android-compose-ubuntu-arm64',
+		category: '开发库',
 		label: '构建脚本 · ARM64',
 		description: '在 Ubuntu ARM64 上直接构建 Compose APK，不用 Android Studio 和 Docker。',
 		url: 'https://github.com/0use-TE/android-compose-ubuntu-arm64',
@@ -612,6 +648,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'OuseCraftHub',
+		category: '应用',
 		label: 'Windows 启动器 · Tauri',
 		description: 'OuseCraft 的 Windows 启动器。',
 		url: 'https://github.com/0use-TE/OuseCraftHub',
@@ -619,6 +656,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Codex Multi Launcher',
+		category: '应用',
 		label: 'Windows 工具 · Tauri 移植版',
 		description: '同时开多个互相隔离的 Codex 窗口，由上游的 Electron 版移植到 Tauri 2。',
 		url: 'https://github.com/0use-TE/codex-multi-launcher-tauri',
@@ -626,6 +664,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'UnityTheme.Avalonia',
+		category: '开发库',
 		label: 'Avalonia 主题',
 		description: '长得像 Unity 编辑器的 Avalonia 主题：深色、紧凑、高密度。',
 		url: 'https://0use.net/UnityTheme.Avalonia/',
@@ -633,6 +672,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'FloatPanel.Avalonia',
+		category: '开发库',
 		label: 'Avalonia 布局',
 		description: '类似 Flex 的 Avalonia 布局控件，可以在浏览器里边调边看。',
 		url: 'https://0use.net/FloatPanel.Avalonia/',
@@ -641,6 +681,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Godonia',
+		category: '开发库',
 		label: 'Godot 4 · Avalonia',
 		description: '在 Godot 4 里嵌入 Avalonia 界面的桥接库。',
 		url: 'https://github.com/0use-TE/Godonia',
@@ -648,6 +689,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Ouse.Godot.DependencyInjection',
+		category: '开发库',
 		label: 'Godot 4 · 依赖注入',
 		description: '给 Godot 4 (.NET) 用的场景树级联依赖注入。',
 		url: 'https://0use.net/GodotDI/',
@@ -656,6 +698,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'Ouse.Diagnostics',
+		category: '开发库',
 		label: 'Avalonia · AI 调试',
 		description: '在运行中的 Avalonia 窗口里点一下控件，AI 就知道你说的是哪一个。',
 		url: 'https://0use.net/Ouse.Diagnostics/',
@@ -664,6 +707,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'TwinEngine',
+		category: '开发库',
 		label: 'Avalonia · 3D 控件',
 		description: '基于 Avalonia 的跨平台 3D 控件，这里是它的网页演示。',
 		url: 'https://0use.net/TwinEngineWebDemo/',
@@ -671,6 +715,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'SerialSync',
+		category: '应用',
 		label: '串口调试 · Blazor Hybrid',
 		description: '用 Blazor Hybrid 做的串口调试工具，ReSerialSync 的前身。',
 		url: 'https://github.com/0use-TE/SerialSync',
@@ -678,6 +723,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'SimpleShare',
+		category: '应用',
 		label: '文件传输 · Blazor Server',
 		description: '简单的文件中转工具，能限制总大小和单次上传大小。',
 		url: 'https://github.com/0use-TE/ShareFileForSimple',
@@ -685,6 +731,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'ElevatorSimulationer',
+		category: '应用',
 		label: '模拟程序',
 		description: '电梯模拟程序。',
 		url: 'https://0use.net/ElevatorSimulationer/',
@@ -692,6 +739,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'BlazorServerWithIdentityTemplate',
+		category: '开发库',
 		label: '.NET 项目模板',
 		description: '带登录认证、EF Core 和 MudBlazor 的 Blazor Server 项目模板。',
 		url: 'https://github.com/0use-TE/BlazorServerWithIdentityTemplate',
@@ -699,6 +747,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: 'PrismAvaloniaWithMSDITemplate',
+		category: '开发库',
 		label: '.NET 项目模板',
 		description: '接入微软依赖注入的 Prism + Avalonia 项目模板。',
 		url: 'https://github.com/0use-TE/PrismAvaloniaWithMSDITempalte',
@@ -706,6 +755,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '0use学习革命网',
+		category: '网页',
 		label: '个人网站 · 红色门户版',
 		description: '本站的红色政府门户风格版本，三栏首页、公文式列表。',
 		url: 'https://0use.net/redweb/',
@@ -714,6 +764,7 @@ export const moreWorks: WorkItem[] = [
 	},
 	{
 		name: '小乖',
+		category: '网页',
 		label: '宠物主页',
 		description: '非洲迷你刺猬小乖的主页。',
 		url: 'https://0use.net/xiaoguai/',
@@ -726,6 +777,7 @@ export const moreWorks: WorkItem[] = [
 export const archives: WorkItem[] = [
 	{
 		name: '户晨风选集',
+		category: '阅读',
 		label: '资料整理 · 文字稿',
 		description: '户晨风 2023 到 2025 年的直播文字稿，做成了可以翻阅的网页。文字稿来自 Olcmyk/HuChenFeng。',
 		url: 'https://0use.net/HuChenFeng/',
@@ -735,6 +787,7 @@ export const archives: WorkItem[] = [
 	},
 	{
 		name: '孟子涵 · 相关材料汇编',
+		category: '阅读',
 		label: '资料整理 · 转载',
 		description: '整理留存此前公开的孟子涵相关材料，文中的“我”均指原作者。内容未经独立核实，转载不代表认同。',
 		url: 'https://0use.net/Cyber-Museum-Zihan-Meng/',
@@ -744,12 +797,13 @@ export const archives: WorkItem[] = [
 	}
 ];
 
-/** 全部作品，作品页按这个顺序平铺，不分类。 */
+/** 全部作品，作品页按这个顺序平铺，可按 category 筛选。 */
 export const allWorks: WorkItem[] = [
 	...products,
-	...playItems,
+	...playItems.map((item) => ({ ...item, category: '游戏' as const })),
 	...essays.map(({ title, label, description, url, repo, cta, slug }) => ({
 		name: title,
+		category: '阅读' as const,
 		label,
 		description,
 		url,
@@ -759,6 +813,7 @@ export const allWorks: WorkItem[] = [
 	})),
 	...projects.map((project) => ({
 		name: project.name,
+		category: project.category,
 		label: project.tags.slice(0, 2).join(' · '),
 		description: project.description,
 		url: project.marketplace ?? project.docs ?? project.url,
